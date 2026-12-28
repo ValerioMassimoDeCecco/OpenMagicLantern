@@ -4,3 +4,21 @@ app/build/
 local.properties
 *.iml
 .idea/
+
+# APK e release binari - non inclusi nel repository
+*.apk
+*.aab
+*.apks
+
+# Keystore e file di firma
+*.jks
+*.keystore
+*.keys
+
+# Sensibili
+local.properties
+secrets.properties
+
+# OS
+.DS_Store
+Thumbs.db
