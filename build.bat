@@ -108,12 +108,12 @@ set "JAVA_MAJOR="
 set "JAVA_VERSION_RAW="
 if "%~1"=="" goto :eof
 if not exist "%~1" goto :eof
-for /f "tokens=1-3 delims= " %%A in ('"%~1" -version 2^>^&1') do (
+for /f "usebackq tokens=1-3 delims= " %%A in (`"%~1" -version 2^>^&1`) do (
     if /i "%%B"=="version" if "!JAVA_VERSION_RAW!"=="" set "JAVA_VERSION_RAW=%%C"
 )
 if not defined JAVA_VERSION_RAW goto :eof
 set "JAVA_VERSION_RAW=%JAVA_VERSION_RAW:"=%"
-for /f "usebackq tokens=1,2 delims=." %%A in ("%JAVA_VERSION_RAW%") do (
+for /f "tokens=1,2 delims=." %%A in ("%JAVA_VERSION_RAW%") do (
     if "%%A"=="1" (set "JAVA_MAJOR=%%B") else (set "JAVA_MAJOR=%%A")
 )
 goto :eof
@@ -248,7 +248,7 @@ if errorlevel 1 goto :jdk_failed
 call :extract_zip "%_JDK_ZIP%" "%TOOLS_DIR%\_jdk_extract"
 if errorlevel 1 goto :jdk_failed
 set "_FOUND_JDK_HOME="
-for /r "%TOOLS_DIR%\_jdk_extract" %%F in (java.exe) do if not defined _FOUND_JDK_HOME set "_FOUND_JDK_HOME=%%~dpF"
+for /r "%TOOLS_DIR%\_jdk_extract" %%F in (java.exe) do if not defined _FOUND_JDK_HOME if exist "%%F" set "_FOUND_JDK_HOME=%%~dpF"
 if not defined _FOUND_JDK_HOME goto :jdk_failed
 set "_FOUND_JDK_HOME=%_FOUND_JDK_HOME:~0,-4%"
 if exist "%JDK21_DIR%" rmdir /s /q "%JDK21_DIR%"
@@ -271,8 +271,8 @@ REM --- :ensure_android_sdk ---
 echo.
 echo --- Verifica Android SDK ^(platforms;android-%SDK_PLATFORM%, build-tools;%BUILD_TOOLS_VERSION%^) ---
 
-if defined ANDROID_HOME if "%ANDROID_HOME:~-1%"=="\" set "ANDROID_HOME=%ANDROID_HOME:~0,-1%"
-if defined ANDROID_SDK_ROOT if "%ANDROID_SDK_ROOT:~-1%"=="\" set "ANDROID_SDK_ROOT=%ANDROID_SDK_ROOT:~0,-1%"
+if defined ANDROID_HOME if "!ANDROID_HOME:~-1!"=="\" set "ANDROID_HOME=!ANDROID_HOME:~0,-1!"
+if defined ANDROID_SDK_ROOT if "!ANDROID_SDK_ROOT:~-1!"=="\" set "ANDROID_SDK_ROOT=!ANDROID_SDK_ROOT:~0,-1!"
 
 if defined ANDROID_HOME goto :sdk_root_ready
 if defined ANDROID_SDK_ROOT goto :sdk_use_root_var
@@ -336,7 +336,7 @@ if not defined _SDK_DL_OK goto :sdk_failed
 call :extract_zip "%_CMD_ZIP%" "%TOOLS_DIR%\_cmdtools_extract"
 if errorlevel 1 goto :sdk_failed
 set "_CT_HOME="
-for /r "%TOOLS_DIR%\_cmdtools_extract" %%F in (sdkmanager.bat) do if not defined _CT_HOME set "_CT_HOME=%%~dpF"
+for /r "%TOOLS_DIR%\_cmdtools_extract" %%F in (sdkmanager.bat) do if not defined _CT_HOME if exist "%%F" set "_CT_HOME=%%~dpF"
 if not defined _CT_HOME goto :sdk_failed
 set "_CT_HOME=%_CT_HOME:~0,-4%"
 if not exist "%ANDROID_HOME%\cmdline-tools" mkdir "%ANDROID_HOME%\cmdline-tools" >nul 2>&1
