@@ -42,6 +42,8 @@ import com.easylink.colorful.utils.BluetoothUtil
 import wl.smartled.rgb.ui.components.MlBottomSheet
 import wl.smartled.rgb.ui.colore.ColoreScreen
 import wl.smartled.rgb.ui.effetti.EffettiScreen
+import wl.smartled.rgb.ui.microfono.MicrofonoScreen
+import wl.smartled.rgb.ui.musica.MusicaScreen
 import wl.smartled.rgb.ui.theme.MagicLanternTheme
 import wl.smartled.rgb.ui.timer.TimerScreen
 
@@ -217,8 +219,8 @@ class MainActivity : ComponentActivity() {
                     when (selectedTab) {
                         0 -> ColoreScreen()
                         1 -> EffettiScreen()
-                        2 -> MusicaPlaceholder()
-                        3 -> MicrofonoPlaceholder()
+                        2 -> MusicaScreen(onPermissionTap = { }, onTrackClick = { })
+                        3 -> MicrofonoScreen(onPermissionTap = { }, onMicrophoneTypeChange = { }, onStartStop = { })
                         else -> TimerScreen()
                     }
                 }
