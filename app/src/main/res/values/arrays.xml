@@ -1,0 +1,554 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string-array name="modes_group0">
+        <item>Auto Play</item>
+        <item>Magic Forward</item>
+        <item>Magic Back</item>
+        <item>7-Color Energy</item>
+        <item>7-Color Jump</item>
+        <item>R-G-B Jump</item>
+        <item>Y-C-P Jump</item>
+        <item>7-Color Strobe</item>
+        <item>R-G-B Strobe</item>
+        <item>Y-C-P Strobe</item>
+        <item>7-Color Gradual</item>
+        <item>R-Y Gradual</item>
+        <item>R-P Gradual</item>
+        <item>G-C Gradual</item>
+        <item>G-Y Gradual</item>
+        <item>B-P Gradual</item>
+        <item>Red Marquee</item>
+        <item>Green Marquee</item>
+        <item>Blue Marquee</item>
+        <item>Yellow Marquee</item>
+        <item>Cyan Marquee</item>
+        <item>Purple Marquee</item>
+        <item>White Marquee</item>
+        <item>7-Color Race</item>
+        <item>7-Color Race Back</item>
+        <item>R-G-B Race</item>
+        <item>R-G-B Race Back</item>
+        <item>Y-C-P Race</item>
+        <item>Y-C-P Race Back</item>
+        <item>7-Color Wave</item>
+        <item>7-Color Wave Back</item>
+        <item>R-G-B Wave</item>
+        <item>R-G-B Wave Back</item>
+        <item>Y-C-P Wave</item>
+        <item>Y-C-P Wave Back</item>
+        <item>7-Color Flush</item>
+        <item>7-Color Flush Back</item>
+        <item>R-G-B Flush</item>
+        <item>R-G-B Flush Back</item>
+        <item>Y-C-P Flush</item>
+        <item>Y-C-P Flush Back</item>
+        <item>7-Color Flush Close</item>
+        <item>7-Color Flush Open</item>
+        <item>R-G-B Flush Close</item>
+        <item>R-G-B Flush Open</item>
+        <item>Y-C-P Flush Close</item>
+        <item>Y-C-P Flush Open</item>
+    </string-array>
+    <string-array name="modes_group0_command">
+        <item>0</item>
+        <item>1</item>
+        <item>2</item>
+        <item>212</item>
+        <item>193</item>
+        <item>194</item>
+        <item>195</item>
+        <item>196</item>
+        <item>197</item>
+        <item>198</item>
+        <item>199</item>
+        <item>200</item>
+        <item>201</item>
+        <item>202</item>
+        <item>203</item>
+        <item>204</item>
+        <item>205</item>
+        <item>206</item>
+        <item>207</item>
+        <item>208</item>
+        <item>209</item>
+        <item>210</item>
+        <item>211</item>
+        <item>77</item>
+        <item>78</item>
+        <item>79</item>
+        <item>80</item>
+        <item>81</item>
+        <item>82</item>
+        <item>83</item>
+        <item>84</item>
+        <item>85</item>
+        <item>86</item>
+        <item>87</item>
+        <item>88</item>
+        <item>181</item>
+        <item>182</item>
+        <item>183</item>
+        <item>184</item>
+        <item>185</item>
+        <item>186</item>
+        <item>187</item>
+        <item>188</item>
+        <item>189</item>
+        <item>190</item>
+        <item>191</item>
+        <item>192</item>
+    </string-array>
+    <string-array name="modes_group1">
+        <item>7-Color Close</item>
+        <item>7-Color Open</item>
+        <item>R-G-B Close</item>
+        <item>R-G-B Open</item>
+        <item>Y-C-P Close</item>
+        <item>Y-C-P Open</item>
+        <item>Red Close</item>
+        <item>Red Open</item>
+        <item>Green Close</item>
+        <item>Green Open</item>
+        <item>Blue Close</item>
+        <item>Blue Open</item>
+        <item>Yellow Close</item>
+        <item>Yellow Open</item>
+        <item>Cyan Close</item>
+        <item>Cyan Open</item>
+        <item>Purple Close</item>
+        <item>Purple Open</item>
+        <item>White Close</item>
+        <item>White Open</item>
+    </string-array>
+    <string-array name="modes_group1_command">
+        <item>57</item>
+        <item>58</item>
+        <item>59</item>
+        <item>60</item>
+        <item>61</item>
+        <item>62</item>
+        <item>63</item>
+        <item>64</item>
+        <item>65</item>
+        <item>66</item>
+        <item>67</item>
+        <item>68</item>
+        <item>69</item>
+        <item>70</item>
+        <item>71</item>
+        <item>72</item>
+        <item>73</item>
+        <item>74</item>
+        <item>75</item>
+        <item>76</item>
+    </string-array>
+    <string-array name="modes_group2">
+        <item>7-Color Trans</item>
+        <item>7-Color Trans Back</item>
+        <item>R-G-B Trans</item>
+        <item>R-G-B Trans Back</item>
+        <item>Y-C-P Trans</item>
+        <item>Y-C-P Trans Back</item>
+        <item>6-Color to Red</item>
+        <item>6-Color to Red Back</item>
+        <item>6-Color to Green</item>
+        <item>6-Color to Green Back</item>
+        <item>6-Color to Blue</item>
+        <item>6-Color to Blue Back</item>
+        <item>6-Color to Cyan</item>
+        <item>6-Color to Cyan Back</item>
+        <item>6-Color to Yellow</item>
+        <item>6-Color to Yellow Back</item>
+        <item>6-Color to Purple</item>
+        <item>6-Color to Purple Back</item>
+        <item>6-Color to White</item>
+        <item>6-Color to White Back</item>
+    </string-array>
+    <string-array name="modes_group2_command">
+        <item>3</item>
+        <item>4</item>
+        <item>5</item>
+        <item>6</item>
+        <item>7</item>
+        <item>8</item>
+        <item>9</item>
+        <item>10</item>
+        <item>11</item>
+        <item>12</item>
+        <item>13</item>
+        <item>14</item>
+        <item>15</item>
+        <item>16</item>
+        <item>17</item>
+        <item>18</item>
+        <item>19</item>
+        <item>20</item>
+        <item>21</item>
+        <item>22</item>
+    </string-array>
+    <string-array name="modes_group3">
+        <item>7-Color Water</item>
+        <item>7-Color Water Back</item>
+        <item>R-G-B Water</item>
+        <item>R-G-B Water Back</item>
+        <item>Y-C-P Water</item>
+        <item>Y-C-P Water Back</item>
+        <item>R-G Water</item>
+        <item>R-G Water Back</item>
+        <item>G-B Water</item>
+        <item>G-B Water Back</item>
+        <item>Y-B Water</item>
+        <item>Y-B Water Back</item>
+        <item>Y-C Water</item>
+        <item>Y-C Water Back</item>
+        <item>C-P Water</item>
+        <item>C-P Water Back</item>
+        <item>White Water</item>
+        <item>White Water Back</item>
+    </string-array>
+    <string-array name="modes_group3_command">
+        <item>39</item>
+        <item>40</item>
+        <item>41</item>
+        <item>42</item>
+        <item>43</item>
+        <item>44</item>
+        <item>45</item>
+        <item>46</item>
+        <item>47</item>
+        <item>48</item>
+        <item>49</item>
+        <item>50</item>
+        <item>51</item>
+        <item>52</item>
+        <item>53</item>
+        <item>54</item>
+        <item>55</item>
+        <item>56</item>
+    </string-array>
+    <string-array name="modes_group4">
+        <item>W-R-W Flow</item>
+        <item>W-R-W Flow Back</item>
+        <item>W-G-W Flow</item>
+        <item>W-G-W Flow Back</item>
+        <item>W-B-W Flow</item>
+        <item>W-B-W Flow Back</item>
+        <item>W-Y-W Flow</item>
+        <item>W-Y-W Flow Back</item>
+        <item>W-C-W Flow</item>
+        <item>W-C-W Flow Back</item>
+        <item>W-P-W Flow</item>
+        <item>W-P-W Flow Back</item>
+        <item>R-W-R Flow</item>
+        <item>R-W-R Flow Back</item>
+        <item>G-W-G Flow</item>
+        <item>G-W-G Flow Back</item>
+        <item>B-W-B Flow</item>
+        <item>B-W-B Flow Back</item>
+        <item>Y-W-Y Flow</item>
+        <item>Y-W-Y Flow Back</item>
+        <item>C-W-C Flow</item>
+        <item>C-W-C Flow Back</item>
+        <item>P-W-P Flow</item>
+        <item>P-W-P Flow Back</item>
+    </string-array>
+    <string-array name="modes_group4_command">
+        <item>143</item>
+        <item>144</item>
+        <item>145</item>
+        <item>146</item>
+        <item>147</item>
+        <item>148</item>
+        <item>149</item>
+        <item>150</item>
+        <item>151</item>
+        <item>152</item>
+        <item>153</item>
+        <item>154</item>
+        <item>155</item>
+        <item>156</item>
+        <item>157</item>
+        <item>158</item>
+        <item>159</item>
+        <item>160</item>
+        <item>161</item>
+        <item>162</item>
+        <item>163</item>
+        <item>164</item>
+        <item>165</item>
+        <item>166</item>
+    </string-array>
+    <string-array name="modes_group5">
+        <item>7-Color Tail</item>
+        <item>7-Color Tail Back</item>
+        <item>Red Tail</item>
+        <item>Red Tail Back</item>
+        <item>Green Tail</item>
+        <item>Green Tail Back</item>
+        <item>Blue Tail</item>
+        <item>Blue Tail Back</item>
+        <item>Yellow Tail</item>
+        <item>Yellow Tail Back</item>
+        <item>Cyan Tail</item>
+        <item>Cyan Tail Back</item>
+        <item>Purple Tail</item>
+        <item>Purple Tail Back</item>
+        <item>White Tail</item>
+        <item>White Tail Back</item>
+    </string-array>
+    <string-array name="modes_group5_command">
+        <item>23</item>
+        <item>24</item>
+        <item>25</item>
+        <item>26</item>
+        <item>27</item>
+        <item>28</item>
+        <item>29</item>
+        <item>30</item>
+        <item>31</item>
+        <item>32</item>
+        <item>33</item>
+        <item>34</item>
+        <item>35</item>
+        <item>36</item>
+        <item>37</item>
+        <item>38</item>
+    </string-array>
+    <string-array name="modes_group6">
+        <item>Red Running</item>
+        <item>Green Running</item>
+        <item>Blue Running</item>
+        <item>Yellow Running</item>
+        <item>Cyan Running</item>
+        <item>Purple Running</item>
+        <item>White Running</item>
+        <item>7-Color Running</item>
+        <item>R-G-B Running</item>
+        <item>Y-C-P Running</item>
+        <item>B-P-C-Y Running</item>
+        <item>B-G-C-Y Running</item>
+        <item>Red-Dot in White Running</item>
+        <item>Green-Dot in Red Running</item>
+        <item>Blue-Dot in Green Running</item>
+        <item>Yellow-Dot in Blue Running</item>
+        <item>Cyan-Dot in Yellow Running</item>
+        <item>Purple-Dot in Cyan Running</item>
+        <item>White-Dot in Purple Running</item>
+        <item>White-Dot in Red Running</item>
+        <item>7-Color in Red Running</item>
+        <item>7-Color in Green Running</item>
+        <item>7-Color in Blue Running</item>
+        <item>7-Color in Yellow Running</item>
+        <item>7-Color in Cyan Running</item>
+        <item>7-Color in Purple Running</item>
+        <item>7-Color in White Running</item>
+        <item>Green-Dot in Blue Running</item>
+        <item>Green-Dot in Red Running</item>
+        <item>Red-Dot in Blue Running</item>
+        <item>Cyan-Dot in Yellow Running</item>
+        <item>Yellow-Dot in Purple Running</item>
+        <item>White-Dot in Yelllow Running</item>
+        <item>Yellow-Dot in White Running</item>
+    </string-array>
+    <string-array name="modes_group6_command">
+        <item>89</item>
+        <item>91</item>
+        <item>93</item>
+        <item>95</item>
+        <item>97</item>
+        <item>99</item>
+        <item>101</item>
+        <item>103</item>
+        <item>105</item>
+        <item>107</item>
+        <item>109</item>
+        <item>111</item>
+        <item>113</item>
+        <item>115</item>
+        <item>117</item>
+        <item>119</item>
+        <item>121</item>
+        <item>123</item>
+        <item>125</item>
+        <item>127</item>
+        <item>129</item>
+        <item>131</item>
+        <item>133</item>
+        <item>135</item>
+        <item>137</item>
+        <item>139</item>
+        <item>141</item>
+        <item>167</item>
+        <item>169</item>
+        <item>171</item>
+        <item>173</item>
+        <item>175</item>
+        <item>177</item>
+        <item>179</item>
+    </string-array>
+    <string-array name="modes_group7">
+        <item>Red Run Back</item>
+        <item>Green Run Back</item>
+        <item>Blue Run Back</item>
+        <item>Yellow Run Back</item>
+        <item>Cyan Run Back</item>
+        <item>Purple Run Back</item>
+        <item>White Run Back</item>
+        <item>7-Color Run Back</item>
+        <item>R-G-B Run Back</item>
+        <item>Y-C-P Run Back</item>
+        <item>B-P-C-Y Run Back</item>
+        <item>B-G-C-Y Run Back</item>
+        <item>Red-Dot in White Run Back</item>
+        <item>Green-Dot in Red Run Back</item>
+        <item>Blue-Dot in Green Run Back</item>
+        <item>Yellow-Dot in Blue Run Back</item>
+        <item>Cyan-Dot in Yellow Run Back</item>
+        <item>Purple-Dot in Cyan Run Back</item>
+        <item>White-Dot in Purple Run Back</item>
+        <item>White-Dot in Red Run Back</item>
+        <item>7-Color in Red Run Back</item>
+        <item>7-Color in Green Run Back</item>
+        <item>7-Color in Blue Run Back</item>
+        <item>7-Color in Yellow Run Back</item>
+        <item>7-Color in Cyan Run Back</item>
+        <item>7-Color in Purple Run Back</item>
+        <item>7-Color in White Run Back</item>
+        <item>Green-Dot in Blue Run Back</item>
+        <item>Green-Dot in Red Run Back</item>
+        <item>Red-Dot in Blue Run Back</item>
+        <item>Cyan-Dot in Yellow Run Back</item>
+        <item>Yellow-Dot in Purple Run Back</item>
+        <item>White-Dot in Yelllow Run Back</item>
+        <item>Yellow-Dot in White Run Back</item>
+    </string-array>
+    <string-array name="modes_group7_command">
+        <item>90</item>
+        <item>92</item>
+        <item>94</item>
+        <item>96</item>
+        <item>98</item>
+        <item>100</item>
+        <item>102</item>
+        <item>104</item>
+        <item>106</item>
+        <item>108</item>
+        <item>110</item>
+        <item>112</item>
+        <item>114</item>
+        <item>116</item>
+        <item>118</item>
+        <item>120</item>
+        <item>122</item>
+        <item>124</item>
+        <item>126</item>
+        <item>128</item>
+        <item>130</item>
+        <item>132</item>
+        <item>134</item>
+        <item>136</item>
+        <item>138</item>
+        <item>140</item>
+        <item>142</item>
+        <item>168</item>
+        <item>170</item>
+        <item>172</item>
+        <item>174</item>
+        <item>176</item>
+        <item>178</item>
+        <item>180</item>
+    </string-array>
+    <string-array name="modes_group8">
+        <item>Sunrise</item>
+        <item>Sunset</item>
+        <item>Birthday</item>
+        <item>Candlelight</item>
+        <item>Fireworks</item>
+        <item>Party</item>
+        <item>Datiny</item>
+        <item>Starry sky</item>
+        <item>Romantic</item>
+        <item>Disco</item>
+        <item>Rainbow</item>
+        <item>Movie</item>
+        <item>Christmas</item>
+        <item>Flowing</item>
+        <item>Sleeping</item>
+        <item>Ocean</item>
+        <item>Forest</item>
+        <item>Reading</item>
+        <item>Working</item>
+        <item>Dazzle</item>
+        <item>Gentle</item>
+        <item>Wedding</item>
+        <item>Snow</item>
+        <item>Fire</item>
+        <item>Lightning</item>
+        <item>"Valentine's Day"</item>
+        <item>Hallowmas</item>
+        <item>Warnning</item>
+    </string-array>
+    <string-array name="modes_group8_command">
+        <item>1</item>
+        <item>2</item>
+        <item>3</item>
+        <item>4</item>
+        <item>5</item>
+        <item>6</item>
+        <item>7</item>
+        <item>8</item>
+        <item>9</item>
+        <item>10</item>
+        <item>11</item>
+        <item>12</item>
+        <item>13</item>
+        <item>14</item>
+        <item>15</item>
+        <item>16</item>
+        <item>17</item>
+        <item>18</item>
+        <item>19</item>
+        <item>20</item>
+        <item>21</item>
+        <item>22</item>
+        <item>23</item>
+        <item>24</item>
+        <item>25</item>
+        <item>26</item>
+        <item>27</item>
+        <item>28</item>
+    </string-array>
+    <string-array name="modes_groups">
+        <item>Basic</item>
+        <item>Curtain</item>
+        <item>Trans</item>
+        <item>Water</item>
+        <item>Flow</item>
+        <item>Tail</item>
+        <item>Run</item>
+        <item>RunBack</item>
+        <item>Scenes</item>
+    </string-array>
+    <string-array name="peelings">
+        <item>Dark</item>
+        <item>Bright</item>
+        <item>Girl</item>
+        <item>Boy</item>
+    </string-array>
+    <string-array name="pin_sequence">
+        <item>R G B</item>
+        <item>R B G</item>
+        <item>G R B</item>
+        <item>G B R</item>
+        <item>B R G</item>
+        <item>B G R</item>
+    </string-array>
+    <string-array name="pin_sequence_command">
+        <item>012</item>
+        <item>021</item>
+        <item>102</item>
+        <item>120</item>
+        <item>201</item>
+        <item>210</item>
+    </string-array>
+</resources>
