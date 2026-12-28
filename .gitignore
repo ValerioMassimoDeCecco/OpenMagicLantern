@@ -14,10 +14,21 @@ local.properties
 *.jks
 *.keystore
 *.keys
+*.gpg
+*.asc
+*.sig
+
+# Build web e artifact release
+node_modules/
+dist/
+release/
 
 # Sensibili
 local.properties
 secrets.properties
+.env
+.env.*
+!.env.example
 
 # OS
 .DS_Store

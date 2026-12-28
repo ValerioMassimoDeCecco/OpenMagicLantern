@@ -28,6 +28,33 @@ npm run lint
 npm run build
 ```
 
+## Release di produzione con firma persistente
+
+Il workflow `.github/workflows/release.yml` compila il bundle web, genera archivi `.tar.gz`/`.zip` e `SHA256SUMS.txt`, firma i checksum con una chiave GPG persistente e pubblica la GitHub Release con attestazione SLSA/Sigstore (`actions/attest-build-provenance`).
+
+### Configurazione (una sola volta su GitHub)
+
+In **Settings → Secrets and variables → Actions** (oppure nell'environment `production`), aggiungi:
+
+- `RELEASE_GPG_PRIVATE_KEY`: chiave privata GPG esportata in formato ASCII armor (`gpg --armor --export-secret-keys <KEY_ID>`)
+- `RELEASE_GPG_PASSPHRASE`: passphrase della chiave (se protetta)
+
+### Avvio della release
+
+```bash
+git tag v6.11.15
+git push origin v6.11.15
+```
+
+Oppure avviala manualmente da **Actions → Production Release → Run workflow**.
+
+### Verifica della firma
+
+```bash
+gpg --verify SHA256SUMS.txt.asc SHA256SUMS.txt
+sha256sum -c SHA256SUMS.txt
+```
+
 ## Notes
 
 - **Web Bluetooth** requires a compatible browser (Chrome, Edge, or Chromium-based) over HTTPS or `localhost`.
