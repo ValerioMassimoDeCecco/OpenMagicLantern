@@ -11,6 +11,12 @@ setlocal EnableDelayedExpansion
 
 cd /d "%~dp0"
 
+REM --- Rileva se lo script e' stato avviato con doppio clic (senza
+REM --- una console gia' aperta). In tal caso, tieni aperta la
+REM --- finestra alla fine con 'pause' per poter leggere l'output.
+set "AUTO_CLOSE=0"
+echo %cmdcmdline% | findstr /i /c:"%~nx0" >nul 2>&1 && set "AUTO_CLOSE=1"
+
 echo ================================================
 echo   OpenMagicLantern - Build APK Debug
 echo ================================================
@@ -74,7 +80,9 @@ echo.
 echo ================================================
 echo  Build fallito. Verifica i prerequisiti e riprova.
 echo ================================================
+if "%AUTO_CLOSE%"=="1" pause
 exit /b 1
 
 :end
+if "%AUTO_CLOSE%"=="1" pause
 endlocal
