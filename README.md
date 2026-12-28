@@ -18,22 +18,32 @@ release binari: l'app va compilata localmente seguendo le istruzioni sotto.
 
 ## Prerequisiti
 
-- **JDK 21** (es. `/home/valerio/.local/opt/jdk-21`)
-- **Android SDK** con `platforms/android-36` e `build-tools/36.0.0`
-  (es. `/home/valerio/.local/opt/android-sdk`)
-- **Gradle 8.11.1** (wrapper incluso nel progetto)
+Nessuno da installare a mano — `build.sh` (Linux/macOS) e `build.bat`
+(Windows) scaricano automaticamente ciò che manca:
 
-## Variabili d'ambiente
+- **JDK**: viene usata una JDK con Java 17–23 (consigliata **21**) se già
+  presente (`JAVA_HOME`, `PATH`, installazioni comuni); altrimenti viene
+  scaricata **Eclipse Temurin 21** in `.tools/jdk-21/`. Una JDK fuori
+  range (es. Java 25, che Gradle 8.11.1 rifiuta) viene ignorata per la
+  build, senza modificare le variabili di sistema.
+- **Android SDK**: vengono usati `ANDROID_HOME` / `ANDROID_SDK_ROOT` /
+  `sdk.dir` in `local.properties` / la posizione di default del sistema;
+  se mancano `platforms/android-36` e `build-tools/36.0.0`, vengono
+  installati con `sdkmanager` (che viene scaricato da Google se assente,
+  con accettazione automatica delle licenze). Se non esiste nessuno SDK,
+  ne viene creato uno in `.tools/android-sdk/`.
+- **Gradle 8.11.1** e le dipendenze Maven: scaricati dal wrapper incluso.
 
-Esporta prima di ogni build:
+I download finiscono in `.tools/` (gitignored) e vengono riusati ai run
+successivi. Le variabili `JAVA_HOME`/`ANDROID_HOME` restano comunque
+supportate per forzare toolchain esistenti — in tal caso impostale prima
+di ogni build, es.:
 
 ```bash
 export JAVA_HOME=/home/valerio/.local/opt/jdk-21
 export ANDROID_HOME=/home/valerio/.local/opt/android-sdk
 export PATH="$JAVA_HOME/bin:$PATH"
 ```
-
-Aggiungile al tuo `~/.bashrc` / `~/.zshrc` per renderle permanenti.
 
 ## Build e test
 

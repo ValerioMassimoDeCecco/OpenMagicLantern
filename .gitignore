@@ -22,3 +22,6 @@ secrets.properties
 # OS
 .DS_Store
 Thumbs.db
+
+# Toolchain scaricata automaticamente da build.sh / build.bat
+.tools/
