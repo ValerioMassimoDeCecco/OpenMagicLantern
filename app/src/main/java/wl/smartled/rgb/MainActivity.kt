@@ -41,7 +41,9 @@ import com.easylink.colorful.service.BluetoothLEService
 import com.easylink.colorful.utils.BluetoothUtil
 import wl.smartled.rgb.ui.components.MlBottomSheet
 import wl.smartled.rgb.ui.colore.ColoreScreen
+import wl.smartled.rgb.ui.effetti.EffettiScreen
 import wl.smartled.rgb.ui.theme.MagicLanternTheme
+import wl.smartled.rgb.ui.timer.TimerScreen
 
 /**
  * Shell for the Magic Lantern redesign.
@@ -214,10 +216,10 @@ class MainActivity : ComponentActivity() {
                 } else {
                     when (selectedTab) {
                         0 -> ColoreScreen()
-                        1 -> EffettiPlaceholder()
+                        1 -> EffettiScreen()
                         2 -> MusicaPlaceholder()
                         3 -> MicrofonoPlaceholder()
-                        else -> TimerPlaceholder()
+                        else -> TimerScreen()
                     }
                 }
 
