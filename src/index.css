@@ -1,0 +1,242 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@font-face {
+  font-family: "Figtree";
+  src: url("/fonts/figtree_regular.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Figtree";
+  src: url("/fonts/figtree_semibold.ttf") format("truetype");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --ml-primary: #006b57;
+  --ml-on-primary: #ffffff;
+  --ml-primary-container: #7af8d3;
+  --ml-on-primary-container: #002019;
+  --ml-secondary: #4b635b;
+  --ml-on-secondary: #ffffff;
+  --ml-secondary-container: #cde9de;
+  --ml-on-secondary-container: #072019;
+  --ml-tertiary: #416277;
+  --ml-on-tertiary: #ffffff;
+  --ml-tertiary-container: #c5e7ff;
+  --ml-on-tertiary-container: #001e2e;
+  --ml-background: #f5fbf7;
+  --ml-on-background: #171d1b;
+  --ml-surface: #f5fbf7;
+  --ml-on-surface: #171d1b;
+  --ml-surface-variant: #dbe5e0;
+  --ml-on-surface-variant: #3f4945;
+  --ml-surface-container-lowest: #ffffff;
+  --ml-surface-container-low: #eff5f1;
+  --ml-surface-container: #e9efec;
+  --ml-surface-container-high: #e3eae6;
+  --ml-surface-container-highest: #dee4e0;
+  --ml-outline: #6f7975;
+  --ml-outline-variant: #bec9c4;
+  --ml-error: #ba1a1a;
+  --ml-on-error: #ffffff;
+  --ml-error-container: #ffdad6;
+  --ml-on-error-container: #410002;
+}
+
+.dark {
+  --ml-primary: #5bdbb8;
+  --ml-on-primary: #00382b;
+  --ml-primary-container: #005140;
+  --ml-on-primary-container: #7af8d3;
+  --ml-secondary: #b1ccc2;
+  --ml-on-secondary: #1d352e;
+  --ml-secondary-container: #334b44;
+  --ml-on-secondary-container: #cde9de;
+  --ml-tertiary: #a9cbe3;
+  --ml-on-tertiary: #0e3447;
+  --ml-tertiary-container: #284a5e;
+  --ml-on-tertiary-container: #c5e7ff;
+  --ml-background: #0f1513;
+  --ml-on-background: #dee4e0;
+  --ml-surface: #0f1513;
+  --ml-on-surface: #dee4e0;
+  --ml-surface-variant: #3f4945;
+  --ml-on-surface-variant: #bec9c4;
+  --ml-surface-container-lowest: #0a0f0e;
+  --ml-surface-container-low: #171d1b;
+  --ml-surface-container: #1b211f;
+  --ml-surface-container-high: #252b29;
+  --ml-surface-container-highest: #303634;
+  --ml-outline: #89938f;
+  --ml-outline-variant: #3f4945;
+  --ml-error: #ffb4ab;
+  --ml-on-error: #690005;
+  --ml-error-container: #93000a;
+  --ml-on-error-container: #ffdad6;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+
+  body {
+    font-family: "Figtree", system-ui, -apple-system, sans-serif;
+    background-color: var(--ml-background);
+    color: var(--ml-on-surface);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    transition: background-color 300ms cubic-bezier(0.2, 0, 0, 1),
+      color 300ms cubic-bezier(0.2, 0, 0, 1);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    body,
+    * {
+      transition-duration: 0.01ms !important;
+      animation-duration: 0.01ms !important;
+    }
+  }
+}
+
+/* Custom Material 3 styled range slider */
+input[type="range"].ml-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 40px;
+  background: transparent;
+  cursor: pointer;
+}
+
+input[type="range"].ml-slider:focus-visible {
+  outline: 2px solid var(--ml-primary);
+  outline-offset: 2px;
+  border-radius: 9999px;
+}
+
+input[type="range"].ml-slider::-webkit-slider-runnable-track {
+  height: 10px;
+  border-radius: 9999px;
+  background: linear-gradient(
+    to right,
+    var(--ml-primary) 0%,
+    var(--ml-primary) var(--slider-pct, 50%),
+    var(--ml-surface-container-highest) var(--slider-pct, 50%),
+    var(--ml-surface-container-highest) 100%
+  );
+}
+
+input[type="range"].ml-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 24px;
+  height: 24px;
+  border-radius: 9999px;
+  background: var(--ml-primary);
+  border: 3px solid var(--ml-surface);
+  margin-top: -7px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+  transition: transform 150ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+input[type="range"].ml-slider:active::-webkit-slider-thumb {
+  transform: scale(1.14);
+}
+
+input[type="range"].ml-slider::-moz-range-track {
+  height: 10px;
+  border-radius: 9999px;
+  background: var(--ml-surface-container-highest);
+}
+
+input[type="range"].ml-slider::-moz-range-progress {
+  height: 10px;
+  border-radius: 9999px;
+  background: var(--ml-primary);
+}
+
+input[type="range"].ml-slider::-moz-range-thumb {
+  width: 20px;
+  height: 20px;
+  border-radius: 9999px;
+  background: var(--ml-primary);
+  border: 3px solid var(--ml-surface);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+}
+
+input[type="range"].ml-slider.ml-slider-warm::-webkit-slider-runnable-track {
+  background: linear-gradient(
+    to right,
+    #f59e0b 0%,
+    #fde68a 50%,
+    #bae6fd 100%
+  );
+}
+
+input[type="range"].ml-slider.ml-slider-warm::-moz-range-track {
+  background: linear-gradient(
+    to right,
+    #f59e0b 0%,
+    #fde68a 50%,
+    #bae6fd 100%
+  );
+}
+
+input[type="range"].ml-slider.ml-slider-warm::-moz-range-progress {
+  background: transparent;
+}
+
+/* Hide scrollbars cleanly for horizontal segmented control */
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Subtle effect preview keyframes */
+@keyframes ml-effect-shift {
+  0% {
+    background-position: 0% 50%;
+  }
+  100% {
+    background-position: 200% 50%;
+  }
+}
+
+.ml-effect-animate {
+  background-size: 200% 100%;
+  animation: ml-effect-shift var(--effect-duration, 3s) linear infinite;
+}
+
+.ml-effect-animate-reverse {
+  background-size: 200% 100%;
+  animation: ml-effect-shift var(--effect-duration, 3s) linear infinite reverse;
+}
+
+@keyframes ml-effect-pulse {
+  0%,
+  100% {
+    opacity: 0.45;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+.ml-effect-strobe {
+  animation: ml-effect-pulse var(--effect-duration, 1.2s) ease-in-out infinite;
+}

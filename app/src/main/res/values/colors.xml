@@ -1,5 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<resources>
-    <!-- Dark fallback background, shown before Compose draws the theme. -->
-    <color name="ml_window_background">#0F1513</color>
-</resources>

@@ -1,0 +1,5 @@
+{
+  "name": "Magic Lantern",
+  "description": "Web rewrite of OpenMagicLantern for controlling Bluetooth ELK/MELK LED strips with dynamic colors, 213 effects, music sync, microphone input, and schedules.",
+  "requestFramePermissions": ["microphone"]
+}
