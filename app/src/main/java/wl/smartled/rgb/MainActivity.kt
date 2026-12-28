@@ -41,7 +41,9 @@ import com.easylink.colorful.service.BluetoothLEService
 import com.easylink.colorful.utils.BluetoothUtil
 import wl.smartled.rgb.ui.components.MlBottomSheet
 import wl.smartled.rgb.ui.colore.ColoreScreen
+import wl.smartled.rgb.ui.dispositivi.DispositiviSheet
 import wl.smartled.rgb.ui.effetti.EffettiScreen
+import wl.smartled.rgb.ui.impostazioni.ImpostazioniScreen
 import wl.smartled.rgb.ui.microfono.MicrofonoScreen
 import wl.smartled.rgb.ui.musica.MusicaScreen
 import wl.smartled.rgb.ui.theme.MagicLanternTheme
@@ -214,7 +216,7 @@ class MainActivity : ComponentActivity() {
             },
             content = {
                 if (showSettings) {
-                    SettingsPlaceholder()
+                    SettingsContent()
                 } else {
                     when (selectedTab) {
                         0 -> ColoreScreen()
@@ -227,9 +229,7 @@ class MainActivity : ComponentActivity() {
 
                 if (showDevicesSheet) {
                     MlBottomSheet(onDismissRequest = { showDevicesSheet = false }) {
-                        Text(text = stringResource(R.string.r_devices))
-                        Text(text = "Devices sheet (phase 7): refresh, select all, groups, checkbox + status, " +
-                                "Nuovo gruppo, searching/empty/error/Bluetooth-off/permission-denied states.")
+                        DispositiviSheet(onDismissRequest = { showDevicesSheet = false })
                     }
                 }
             }
@@ -301,7 +301,7 @@ class MainActivity : ComponentActivity() {
     }
 
     @Composable
-    private fun SettingsPlaceholder() {
-        Text(text = stringResource(R.string.screen_imp_settings) + " (phase 7)")
+    private fun SettingsContent() {
+        ImpostazioniScreen()
     }
 }
