@@ -40,6 +40,7 @@ import com.easylink.colorful.constants.Permissions
 import com.easylink.colorful.service.BluetoothLEService
 import com.easylink.colorful.utils.BluetoothUtil
 import wl.smartled.rgb.ui.components.MlBottomSheet
+import wl.smartled.rgb.ui.colore.ColoreScreen
 import wl.smartled.rgb.ui.theme.MagicLanternTheme
 
 /**
@@ -212,7 +213,7 @@ class MainActivity : ComponentActivity() {
                     SettingsPlaceholder()
                 } else {
                     when (selectedTab) {
-                        0 -> ColorePlaceholder()
+                        0 -> ColoreScreen()
                         1 -> EffettiPlaceholder()
                         2 -> MusicaPlaceholder()
                         3 -> MicrofonoPlaceholder()
