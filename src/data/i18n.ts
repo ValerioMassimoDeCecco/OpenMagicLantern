@@ -11,6 +11,8 @@ export interface AppStrings {
   devices: string;
   connected: string;
   disconnected: string;
+  notConnected: string;
+  connectedViaBle: string;
   connecting: string;
   noDevice: string;
   connectedCount: (n: number) => string;
@@ -135,6 +137,8 @@ const IT: AppStrings = {
   devices: 'Dispositivi',
   connected: 'Connesso',
   disconnected: 'Disconnesso',
+  notConnected: 'Non connesso',
+  connectedViaBle: 'Connesso via Bluetooth',
   connecting: 'Connessione…',
   noDevice: 'Nessun dispositivo',
   connectedCount: (n) => `${n} connessi`,
@@ -145,7 +149,7 @@ const IT: AppStrings = {
   white: 'Bianco',
   brightness: 'Luminosità',
   saved: 'Salvati',
-  savedEmpty: 'Salva un colore per riutilizzarlo',
+  savedEmpty: 'Salva un colore per ritrovarlo qui',
   base: 'Base',
   saveColor: 'Salva colore',
   deleteColor: 'Elimina colore',
@@ -243,7 +247,7 @@ const IT: AppStrings = {
   about: 'Informazioni',
   version: 'Versione',
   privacyNote: 'Nessuna telemetria o tracciamento: tutti i dati restano nel browser.',
-  fontLicenseNote: 'Font Figtree distribuito sotto licenza SIL OFL.',
+  fontLicenseNote: 'Font Bricolage Grotesque Variable distribuito in locale tramite @fontsource-variable.',
   allGroups: 'Tutti',
   helpSections: [
     {
@@ -304,6 +308,8 @@ const EN: AppStrings = {
   devices: 'Devices',
   connected: 'Connected',
   disconnected: 'Disconnected',
+  notConnected: 'Not connected',
+  connectedViaBle: 'Connected via Bluetooth',
   connecting: 'Connecting…',
   noDevice: 'No device',
   connectedCount: (n) => `${n} connected`,
@@ -314,7 +320,7 @@ const EN: AppStrings = {
   white: 'White',
   brightness: 'Brightness',
   saved: 'Saved',
-  savedEmpty: 'Save a color to reuse it',
+  savedEmpty: 'Save a color to find it here',
   base: 'Base',
   saveColor: 'Save color',
   deleteColor: 'Delete color',
@@ -412,7 +418,7 @@ const EN: AppStrings = {
   about: 'About',
   version: 'Version',
   privacyNote: 'Zero telemetry or tracking: all data stays in your browser.',
-  fontLicenseNote: 'Figtree font distributed under the SIL OFL license.',
+  fontLicenseNote: 'Bricolage Grotesque Variable font bundled locally via @fontsource-variable.',
   allGroups: 'All',
   helpSections: [
     {

@@ -145,20 +145,17 @@ export function applyThemeToDocument(
   lightSeedHex: string,
   fixedSeedHex: string
 ): boolean {
-  const { vars, isDark } = computeThemeVars(
+  const { isDark } = computeThemeVars(
     themeMode,
     darkMode,
     lightSeedHex,
     fixedSeedHex
   );
   const root = document.documentElement;
-  root.classList.toggle('dark', isDark);
-  for (const [key, value] of Object.entries(vars)) {
-    root.style.setProperty(key, value);
-  }
+  root.classList.add('dark');
   const metaTheme = document.querySelector('meta[name="theme-color"]');
   if (metaTheme) {
-    metaTheme.setAttribute('content', vars['--ml-background']);
+    metaTheme.setAttribute('content', '#09090E');
   }
   return isDark;
 }

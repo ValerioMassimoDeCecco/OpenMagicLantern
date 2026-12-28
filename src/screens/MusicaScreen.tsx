@@ -264,10 +264,11 @@ export function MusicaScreen({ strings, onMusicAmplitude }: MusicaScreenProps) {
           {bars.map((height, i) => (
             <div
               key={i}
-              className="flex-1 max-w-[14px] rounded-full bg-[var(--ml-primary)] transition-[height,opacity] duration-100"
+              className="flex-1 max-w-[14px] rounded-full bg-[var(--a)] transition-[height,opacity] duration-100"
               style={{
                 height: `${Math.max(10, height)}%`,
-                opacity: isPlaying ? 0.4 + (height / 100) * 0.6 : 0.25,
+                opacity: isPlaying ? 0.4 + (height / 100) * 0.6 : 0.22,
+                boxShadow: isPlaying ? '0 0 14px color-mix(in oklab, var(--c) 50%, transparent)' : 'none',
               }}
             />
           ))}
@@ -325,7 +326,7 @@ export function MusicaScreen({ strings, onMusicAmplitude }: MusicaScreenProps) {
             type="button"
             onClick={togglePlay}
             aria-label={isPlaying ? strings.pause : strings.play}
-            className="w-16 h-16 rounded-full flex items-center justify-center bg-[var(--ml-primary)] text-[var(--ml-on-primary)] shadow-lg hover:brightness-105 active:scale-95 transition-all cursor-pointer"
+            className="w-16 h-16 rounded-full flex items-center justify-center bg-[#F5F4FA] text-[#09090E] shadow-[0_0_28px_color-mix(in_oklab,var(--c)_45%,transparent)] hover:brightness-95 active:scale-95 transition-all cursor-pointer"
           >
             {isPlaying ? (
               <Pause className="w-7 h-7" aria-hidden="true" />
@@ -384,17 +385,17 @@ export function MusicaScreen({ strings, onMusicAmplitude }: MusicaScreenProps) {
                 <button
                   type="button"
                   onClick={() => playTrackAt(idx)}
-                  className={`w-full min-h-[56px] px-4 py-2.5 rounded-[16px] flex items-center gap-3.5 text-left transition-colors cursor-pointer ${
+                  className={`w-full min-h-[56px] px-4 py-2.5 rounded-[18px] border flex items-center gap-3.5 text-left transition-colors cursor-pointer ${
                     active
-                      ? 'bg-[var(--ml-primary-container)] text-[var(--ml-on-primary-container)]'
-                      : 'hover:bg-[var(--ml-surface-container-high)] text-[var(--ml-on-surface)]'
+                      ? 'bg-[var(--ml-primary-container)] border-[color-mix(in_oklab,var(--a)_42%,transparent)] text-[var(--ink)]'
+                      : 'border-transparent hover:bg-white/[0.05] text-[var(--ink)]'
                   }`}
                 >
                   <span
                     className={`w-9 h-9 rounded-full shrink-0 flex items-center justify-center ${
                       active
-                        ? 'bg-[var(--ml-on-primary-container)] text-[var(--ml-primary-container)]'
-                        : 'bg-[var(--ml-surface-container-highest)] text-[var(--ml-on-surface-variant)]'
+                        ? 'bg-[#F5F4FA] text-[#09090E]'
+                        : 'bg-white/[0.08] text-[var(--mute)]'
                     }`}
                   >
                     {active && isPlaying ? (

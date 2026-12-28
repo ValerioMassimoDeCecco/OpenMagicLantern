@@ -110,7 +110,7 @@ export function MicrofonoScreen({
   ];
 
   return (
-    <div className="space-y-5 max-w-3xl mx-auto">
+    <div className="space-y-5 max-w-4xl">
       <MlSegmented
         options={[strings.micPhone, strings.micExternal]}
         selectedIndex={mode}
@@ -143,8 +143,8 @@ export function MicrofonoScreen({
                   key={i}
                   className={`flex-1 rounded-full transition-all duration-100 ${
                     active
-                      ? 'bg-[var(--ml-primary)] h-full'
-                      : 'bg-[var(--ml-outline-variant)] h-2'
+                      ? 'bg-[var(--a)] h-full shadow-[0_0_16px_color-mix(in_oklab,var(--c)_55%,transparent)]'
+                      : 'bg-white/[0.12] h-2'
                   }`}
                 />
               );
@@ -228,10 +228,10 @@ export function MicrofonoScreen({
                       setEqMode(opt.mode);
                       onExternalMicEqMode(opt.mode);
                     }}
-                    className={`min-h-[48px] px-3 py-2.5 rounded-[16px] text-[14px] font-semibold transition-colors cursor-pointer ${
+                    className={`min-h-[48px] px-3 py-2.5 rounded-[16px] border text-[14px] font-semibold transition-colors cursor-pointer ${
                       selected
-                        ? 'bg-[var(--ml-primary-container)] text-[var(--ml-on-primary-container)]'
-                        : 'bg-[var(--ml-surface-container-high)] text-[var(--ml-on-surface)] hover:bg-[var(--ml-surface-container-highest)]'
+                        ? 'bg-[var(--ml-primary-container)] border-[color-mix(in_oklab,var(--a)_42%,transparent)] text-[var(--ink)]'
+                        : 'bg-white/[0.04] border-[var(--line)] text-[var(--ink)] hover:bg-white/[0.08]'
                     }`}
                   >
                     {opt.label}

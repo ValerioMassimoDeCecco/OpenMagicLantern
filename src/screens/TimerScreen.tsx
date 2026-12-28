@@ -69,9 +69,9 @@ function ScheduleCard({
           max={23}
           value={pad(schedule.hour)}
           onChange={(e) => updateHour(e.target.value)}
-          className="w-24 h-20 text-center rounded-[20px] bg-[var(--ml-surface-container-high)] text-[var(--ml-on-surface)] text-[44px] leading-none font-semibold tabular-nums focus-visible:outline-2 focus-visible:outline-[var(--ml-primary)]"
+          className="w-24 h-20 text-center rounded-[20px] bg-white/[0.06] border border-[var(--line)] text-[var(--ink)] text-[44px] leading-none font-bold tabular-nums focus-visible:outline-2 focus-visible:outline-[var(--a)]"
         />
-        <span className="text-[44px] leading-none font-semibold text-[var(--ml-on-surface-variant)] select-none">
+        <span className="text-[44px] leading-none font-bold text-[var(--mute)] select-none">
           :
         </span>
         <label className="sr-only" htmlFor={`${title}-min`}>
@@ -84,7 +84,7 @@ function ScheduleCard({
           max={59}
           value={pad(schedule.minute)}
           onChange={(e) => updateMinute(e.target.value)}
-          className="w-24 h-20 text-center rounded-[20px] bg-[var(--ml-surface-container-high)] text-[var(--ml-on-surface)] text-[44px] leading-none font-semibold tabular-nums focus-visible:outline-2 focus-visible:outline-[var(--ml-primary)]"
+          className="w-24 h-20 text-center rounded-[20px] bg-white/[0.06] border border-[var(--line)] text-[var(--ink)] text-[44px] leading-none font-bold tabular-nums focus-visible:outline-2 focus-visible:outline-[var(--a)]"
         />
       </div>
 
@@ -125,7 +125,7 @@ export function TimerScreen({
   };
 
   return (
-    <div className="space-y-5 max-w-4xl mx-auto">
+    <div className="space-y-5 max-w-4xl">
       <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
         <ScheduleCard
           title={strings.timerOn}

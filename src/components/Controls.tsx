@@ -1,6 +1,6 @@
 import React from 'react';
 
-/** Pill segmented control matching MlSegmented */
+/** Pill segmented control matching Magic Lantern redesign */
 export function MlSegmented({
   options,
   selectedIndex,
@@ -17,7 +17,7 @@ export function MlSegmented({
   return (
     <div
       role="tablist"
-      className={`w-full flex items-center gap-1 p-1 rounded-full bg-[var(--ml-surface-container-high)] ${className}`}
+      className={`w-full flex items-center gap-1 p-1.5 rounded-full bg-[var(--panel)] border border-[var(--line)] ${className}`}
     >
       {options.map((option, index) => {
         const selected = index === selectedIndex;
@@ -29,10 +29,10 @@ export function MlSegmented({
             aria-selected={selected}
             disabled={disabled}
             onClick={() => onSelect(index)}
-            className={`flex-1 min-h-[44px] px-3 py-2 rounded-full text-[14px] font-semibold whitespace-nowrap transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-[var(--ml-primary)] cursor-pointer ${
+            className={`flex-1 min-h-[42px] px-4 py-2 rounded-full text-[14px] font-semibold whitespace-nowrap transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-[var(--a)] cursor-pointer ${
               selected
-                ? 'bg-[var(--ml-primary-container)] text-[var(--ml-on-primary-container)]'
-                : 'bg-transparent text-[var(--ml-on-surface-variant)] hover:text-[var(--ml-on-surface)]'
+                ? 'bg-[#F5F4FA] text-[#09090E] shadow-sm'
+                : 'bg-transparent text-[var(--mute)] hover:text-[var(--ink)]'
             }`}
           >
             {option}
@@ -43,7 +43,7 @@ export function MlSegmented({
   );
 }
 
-/** Horizontally scrollable segmented control matching MlScrollableSegmented */
+/** Horizontally scrollable segmented control */
 export function MlScrollableSegmented({
   options,
   selectedIndex,
@@ -68,7 +68,7 @@ export function MlScrollableSegmented({
   return (
     <div
       role="tablist"
-      className={`w-full flex items-center gap-1 p-1 rounded-full bg-[var(--ml-surface-container-high)] overflow-x-auto no-scrollbar ${className}`}
+      className={`w-full flex items-center gap-1 p-1.5 rounded-full bg-[var(--panel)] border border-[var(--line)] overflow-x-auto no-scrollbar ${className}`}
     >
       {options.map((option, index) => {
         const selected = index === selectedIndex;
@@ -80,10 +80,10 @@ export function MlScrollableSegmented({
             role="tab"
             aria-selected={selected}
             onClick={() => onSelect(index)}
-            className={`shrink-0 min-h-[44px] px-4 py-2 rounded-full text-[14px] font-semibold whitespace-nowrap transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-[var(--ml-primary)] cursor-pointer ${
+            className={`shrink-0 min-h-[42px] px-4 py-2 rounded-full text-[14px] font-semibold whitespace-nowrap transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-[var(--a)] cursor-pointer ${
               selected
-                ? 'bg-[var(--ml-primary-container)] text-[var(--ml-on-primary-container)]'
-                : 'bg-transparent text-[var(--ml-on-surface-variant)] hover:text-[var(--ml-on-surface)]'
+                ? 'bg-[#F5F4FA] text-[#09090E] shadow-sm'
+                : 'bg-transparent text-[var(--mute)] hover:text-[var(--ink)]'
             }`}
           >
             {option}
@@ -94,7 +94,7 @@ export function MlScrollableSegmented({
   );
 }
 
-/** Standard M3 switch tinted with the dynamic primary color */
+/** Switch tinted with ambient accent color */
 export function MlSwitch({
   checked,
   onChange,
@@ -114,24 +114,24 @@ export function MlSwitch({
       aria-label={label}
       disabled={disabled}
       onClick={() => onChange(!checked)}
-      className={`relative inline-flex items-center shrink-0 w-[52px] h-[32px] rounded-full border-2 transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--ml-primary)] disabled:opacity-40 cursor-pointer ${
+      className={`relative inline-flex items-center shrink-0 w-[52px] h-[32px] rounded-full border transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--a)] disabled:opacity-40 cursor-pointer ${
         checked
-          ? 'bg-[var(--ml-primary)] border-[var(--ml-primary)]'
-          : 'bg-[var(--ml-surface-container-highest)] border-[var(--ml-outline)]'
+          ? 'bg-[var(--a)] border-[var(--a)]'
+          : 'bg-white/[0.08] border-white/[0.18]'
       }`}
     >
       <span
         className={`pointer-events-none block rounded-full transition-transform duration-200 ${
           checked
-            ? 'w-[24px] h-[24px] translate-x-[22px] bg-[var(--ml-on-primary)]'
-            : 'w-[16px] h-[16px] translate-x-[6px] bg-[var(--ml-outline)]'
+            ? 'w-[24px] h-[24px] translate-x-[23px] bg-[#09090E]'
+            : 'w-[18px] h-[18px] translate-x-[6px] bg-[var(--mute)]'
         }`}
       />
     </button>
   );
 }
 
-/** Standard M3 slider with dynamic primary track fill */
+/** Range slider with dynamic ambient accent fill */
 export function MlSlider({
   value,
   min = 0,
@@ -192,15 +192,15 @@ export function MlButton({
 }) {
   const styles: Record<typeof variant, string> = {
     filled:
-      'bg-[var(--ml-primary)] text-[var(--ml-on-primary)] hover:brightness-105 active:scale-[0.98]',
+      'bg-[#F5F4FA] text-[#09090E] hover:brightness-95 active:scale-[0.98]',
     tonal:
-      'bg-[var(--ml-primary-container)] text-[var(--ml-on-primary-container)] hover:brightness-105 active:scale-[0.98]',
+      'bg-[var(--ml-primary-container)] border border-[color-mix(in_oklab,var(--a)_35%,transparent)] text-[var(--ink)] hover:bg-[color-mix(in_oklab,var(--c)_30%,transparent)] active:scale-[0.98]',
     outlined:
-      'bg-transparent border border-[var(--ml-outline)] text-[var(--ml-primary)] hover:bg-[var(--ml-primary)]/10 active:scale-[0.98]',
+      'bg-transparent border border-[var(--line)] text-[var(--ink)] hover:bg-white/[0.06] active:scale-[0.98]',
     text:
-      'bg-transparent text-[var(--ml-primary)] hover:bg-[var(--ml-primary)]/10',
+      'bg-transparent text-[var(--a)] hover:bg-white/[0.06]',
     danger:
-      'bg-[var(--ml-error-container)] text-[var(--ml-on-error-container)] hover:brightness-105 active:scale-[0.98]',
+      'bg-[var(--ml-error-container)] border border-[var(--ml-error)]/30 text-[var(--ml-on-error-container)] hover:brightness-110 active:scale-[0.98]',
   };
 
   return (
@@ -208,20 +208,20 @@ export function MlButton({
       type={type}
       onClick={onClick}
       disabled={disabled}
-      className={`inline-flex items-center justify-center gap-2 min-h-[44px] px-5 py-2.5 rounded-full text-[14px] font-semibold whitespace-nowrap transition-all duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--ml-primary)] disabled:opacity-40 disabled:pointer-events-none cursor-pointer ${styles[variant]} ${className}`}
+      className={`inline-flex items-center justify-center gap-2 min-h-[44px] px-5 py-2.5 rounded-full text-[14px] font-semibold whitespace-nowrap transition-all duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--a)] disabled:opacity-40 disabled:pointer-events-none cursor-pointer ${styles[variant]} ${className}`}
     >
       {children}
     </button>
   );
 }
 
-/** Circular color swatch matching MlColorDot */
+/** Circular color swatch with crisp 3px white selection ring */
 export function MlColorDot({
   color,
   label,
   selected = false,
   onClick,
-  size = 44,
+  size = 50,
 }: {
   color: string;
   label: string;
@@ -235,24 +235,20 @@ export function MlColorDot({
       aria-label={label}
       aria-pressed={selected}
       onClick={onClick}
-      className="min-w-[44px] min-h-[44px] flex items-center justify-center rounded-full focus-visible:outline-2 focus-visible:outline-[var(--ml-primary)] transition-transform duration-150 active:scale-95 cursor-pointer"
-    >
-      <span
-        className={`rounded-full flex items-center justify-center ${
-          selected ? 'ring-2 ring-[var(--ml-on-surface)] ring-offset-2 ring-offset-[var(--ml-surface-container)]' : ''
-        }`}
-        style={{
-          width: `${size - (selected ? 6 : 0)}px`,
-          height: `${size - (selected ? 6 : 0)}px`,
-          backgroundColor: color,
-          boxShadow: 'inset 0 0 0 1px rgba(128,128,128,0.35)',
-        }}
-      />
-    </button>
+      className="flex items-center justify-center rounded-full focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--a)] transition-transform duration-150 hover:scale-105 active:scale-95 cursor-pointer shrink-0"
+      style={{
+        width: size,
+        height: size,
+        backgroundColor: color,
+        boxShadow: selected
+          ? '0 0 0 3px #FFFFFF, 0 4px 16px rgba(0,0,0,0.45)'
+          : 'inset 0 0 0 1px rgba(255,255,255,0.16)',
+      }}
+    />
   );
 }
 
-/** Day toggle chip matching MlDayChip */
+/** Day toggle chip */
 export function MlDayChip({
   shortLabel,
   fullName,
@@ -270,13 +266,13 @@ export function MlDayChip({
       aria-label={fullName}
       aria-pressed={selected}
       onClick={onClick}
-      className="w-[44px] h-[44px] flex items-center justify-center rounded-full focus-visible:outline-2 focus-visible:outline-[var(--ml-primary)] cursor-pointer"
+      className="w-[44px] h-[44px] flex items-center justify-center rounded-full focus-visible:outline-2 focus-visible:outline-[var(--a)] cursor-pointer"
     >
       <span
-        className={`w-[36px] h-[36px] rounded-full flex items-center justify-center text-[13px] font-semibold transition-colors duration-150 ${
+        className={`w-[38px] h-[38px] rounded-full flex items-center justify-center text-[13px] font-semibold transition-colors duration-150 ${
           selected
-            ? 'bg-[var(--ml-primary)] text-[var(--ml-on-primary)]'
-            : 'border border-[var(--ml-outline)] text-[var(--ml-on-surface-variant)] hover:bg-[var(--ml-surface-container-high)]'
+            ? 'bg-[#F5F4FA] text-[#09090E]'
+            : 'border border-[var(--line)] bg-white/[0.03] text-[var(--mute)] hover:bg-white/[0.08] hover:text-[var(--ink)]'
         }`}
       >
         {shortLabel}

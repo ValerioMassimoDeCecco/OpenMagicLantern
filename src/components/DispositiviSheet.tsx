@@ -127,10 +127,10 @@ export function DispositiviSheet({
           <button
             type="button"
             onClick={() => setActiveGroupId('all')}
-            className={`shrink-0 min-h-[36px] px-3.5 rounded-full text-[13px] font-semibold transition-colors cursor-pointer ${
+            className={`shrink-0 min-h-[36px] px-3.5 rounded-full border text-[13px] font-semibold transition-colors cursor-pointer ${
               activeGroupId === 'all'
-                ? 'bg-[var(--ml-primary-container)] text-[var(--ml-on-primary-container)]'
-                : 'bg-[var(--ml-surface-container-high)] text-[var(--ml-on-surface-variant)]'
+                ? 'bg-[#F5F4FA] border-[#F5F4FA] text-[#09090E]'
+                : 'bg-[var(--panel)] border-[var(--line)] text-[var(--mute)] hover:text-[var(--ink)]'
             }`}
           >
             {strings.allGroups}
@@ -142,10 +142,10 @@ export function DispositiviSheet({
                 <button
                   type="button"
                   onClick={() => setActiveGroupId(group.id)}
-                  className={`min-h-[36px] px-3.5 rounded-full text-[13px] font-semibold whitespace-nowrap transition-colors cursor-pointer ${
+                  className={`min-h-[36px] px-3.5 rounded-full border text-[13px] font-semibold whitespace-nowrap transition-colors cursor-pointer ${
                     active
-                      ? 'bg-[var(--ml-primary-container)] text-[var(--ml-on-primary-container)]'
-                      : 'bg-[var(--ml-surface-container-high)] text-[var(--ml-on-surface-variant)]'
+                      ? 'bg-[#F5F4FA] border-[#F5F4FA] text-[#09090E]'
+                      : 'bg-[var(--panel)] border-[var(--line)] text-[var(--mute)] hover:text-[var(--ink)]'
                   }`}
                 >
                   {displayGroupName(group)}
@@ -254,7 +254,7 @@ export function DispositiviSheet({
             {visibleDevices.map((device) => (
               <div
                 key={device.id}
-                className="min-h-[60px] px-3 py-2.5 rounded-[16px] bg-[var(--ml-surface-container)] flex items-center gap-3"
+                className="min-h-[60px] px-3 py-2.5 rounded-[18px] bg-[var(--panel)] border border-[var(--line)] flex items-center gap-3"
               >
                 <button
                   type="button"
@@ -330,7 +330,7 @@ export function DispositiviSheet({
               autoFocus
               value={newGroupName}
               onChange={(e) => setNewGroupName(e.target.value)}
-              className="w-full h-11 px-4 rounded-[16px] bg-[var(--ml-surface-container-high)] text-[var(--ml-on-surface)] text-[15px] focus-visible:outline-2 focus-visible:outline-[var(--ml-primary)]"
+              className="w-full h-11 px-4 rounded-[16px] bg-white/[0.06] border border-[var(--line)] text-[var(--ink)] text-[15px] focus-visible:outline-2 focus-visible:outline-[var(--a)]"
             />
           </label>
           <div className="flex justify-end gap-2">
@@ -357,7 +357,7 @@ export function DispositiviSheet({
               autoFocus
               value={editGroupName}
               onChange={(e) => setEditGroupName(e.target.value)}
-              className="w-full h-11 px-4 rounded-[16px] bg-[var(--ml-surface-container-high)] text-[var(--ml-on-surface)] text-[15px] focus-visible:outline-2 focus-visible:outline-[var(--ml-primary)]"
+              className="w-full h-11 px-4 rounded-[16px] bg-white/[0.06] border border-[var(--line)] text-[var(--ink)] text-[15px] focus-visible:outline-2 focus-visible:outline-[var(--a)]"
             />
           </label>
           <div className="flex justify-end gap-2">

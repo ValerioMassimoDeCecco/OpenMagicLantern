@@ -12,7 +12,7 @@ import {
   rgbToHex,
 } from '../lib/colorMath';
 import { ColorWheel } from '../components/ColorWheel';
-import { MlButton, MlColorDot, MlSegmented, MlSlider, MlSwitch } from '../components/Controls';
+import { MlButton, MlSegmented, MlSlider, MlSwitch } from '../components/Controls';
 import { MlCard, MlDivider, MlModal, MlRow } from '../components/Surfaces';
 
 interface ColoreScreenProps {
@@ -21,6 +21,9 @@ interface ColoreScreenProps {
   brightness: number;
   lightOn: boolean;
   savedColors: Array<string | null>;
+  segment?: 0 | 1;
+  onSegmentChange?: (segment: 0 | 1) => void;
+  onDragStateChange?: (dragging: boolean) => void;
   onColorChange: (hex: string, commit?: boolean) => void;
   onBrightnessChange: (val: number, commit?: boolean) => void;
   onSaveColor: (hex: string) => void;
@@ -36,6 +39,9 @@ export function ColoreScreen({
   brightness,
   lightOn,
   savedColors,
+  segment: controlledSegment,
+  onSegmentChange,
+  onDragStateChange,
   onColorChange,
   onBrightnessChange,
   onSaveColor,
@@ -44,7 +50,10 @@ export function ColoreScreen({
   onRgbwStatusChange,
   onLightModeChange,
 }: ColoreScreenProps) {
-  const [segment, setSegment] = React.useState<0 | 1>(0); // 0=Colore, 1=Bianco
+  const [internalSegment, setInternalSegment] = React.useState<0 | 1>(0);
+  const segment = controlledSegment ?? internalSegment;
+  const setSegment = onSegmentChange ?? setInternalSegment;
+
   const [biancoMode, setBiancoMode] = React.useState<BiancoModeId>(1); // default CT
   const [cctWarm, setCctWarm] = React.useState(65);
   const [cctCold, setCctCold] = React.useState(35);
@@ -61,7 +70,10 @@ export function ColoreScreen({
   const [deleteTarget, setDeleteTarget] = React.useState<number | null>(null);
 
   const rgb = hexToRgb(colorHex);
-  const previewHex = lightOn ? applyBrightnessToHex(colorHex, brightness) : '#1B211F';
+  // Luminance rule from redesign spec: 0.299R + 0.587G + 0.114B > 140 => dark text
+  const luminance = 0.299 * rgb.r + 0.587 * rgb.g + 0.114 * rgb.b;
+  const useDarkText = luminance > 140;
+  const isVeryDark = luminance < 24;
 
   const openEdit = () => {
     setEditHex(colorHex.replace('#', '').toUpperCase());
@@ -109,8 +121,9 @@ export function ColoreScreen({
     setEditOpen(false);
   };
 
+  const previewHex = lightOn ? applyBrightnessToHex(colorHex, brightness) : '#181822';
   const biancoPreviewHex = React.useMemo(() => {
-    if (!lightOn) return '#1B211F';
+    if (!lightOn) return '#181822';
     if (biancoMode === 1) return applyBrightnessToHex(cctToPreviewHex(cctWarm, cctCold), brightness);
     if (biancoMode === 2) return applyBrightnessToHex('#FFFFFF', Math.round((whiteIntensity * brightness) / 100));
     if (biancoMode === 3) {
@@ -129,157 +142,197 @@ export function ColoreScreen({
     .map((hex, index) => ({ hex, index }))
     .filter((entry): entry is { hex: string; index: number } => Boolean(entry.hex));
 
+  const currentCardBg = lightOn ? colorHex : '#202029';
+  const currentCardUseDark = lightOn ? useDarkText : false;
+  const currentCardBorder =
+    !lightOn || isVeryDark ? '1px solid rgba(255, 255, 255, 0.16)' : '1px solid rgba(255, 255, 255, 0.06)';
+
   return (
-    <div className="space-y-5">
-      <div className="max-w-md">
-        <MlSegmented
-          options={[strings.color, strings.white]}
-          selectedIndex={segment}
-          onSelect={(idx) => setSegment(idx as 0 | 1)}
-        />
-      </div>
+    <div className="w-full h-full">
+      {/* Fallback inline selector only when ColoreScreen is rendered without header control */}
+      {!onSegmentChange && (
+        <div className="max-w-xs mb-5">
+          <MlSegmented
+            options={[strings.color, strings.white]}
+            selectedIndex={segment}
+            onSelect={(idx) => setSegment(idx as 0 | 1)}
+          />
+        </div>
+      )}
 
       {segment === 0 ? (
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
-          {/* Wheel column */}
-          <MlCard className="lg:col-span-6 flex flex-col items-center justify-center gap-5 py-8">
+        <div className="ml-colore-grid">
+          {/* Left Stage: Color Wheel + Brightness Arc */}
+          <div className="rounded-[44px] flex items-center justify-center py-6 px-2 sm:px-6 min-h-[340px]">
             <ColorWheel
               hex={colorHex}
-              previewHex={previewHex}
+              brightness={brightness}
+              lightOn={lightOn}
               ariaLabel={strings.color}
-              size={272}
+              brightnessLabel={strings.brightness}
               onChange={(nextHex) => onColorChange(nextHex, false)}
               onCommit={(nextHex) => onColorChange(nextHex, true)}
+              onBrightnessChange={onBrightnessChange}
+              onDragStateChange={onDragStateChange}
             />
+          </div>
 
-            <button
-              type="button"
-              onClick={openEdit}
-              className="inline-flex items-center gap-3 min-h-[44px] px-5 py-2 rounded-full bg-[var(--ml-surface-container-high)] hover:bg-[var(--ml-surface-container-highest)] text-[var(--ml-on-surface)] transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-[var(--ml-primary)]"
-              aria-label={strings.editColor}
+          {/* Right Column: Colore attuale, Salvati, Base */}
+          <div className="flex flex-col gap-5 sm:gap-6 min-w-0">
+            {/* Hero Current Color Swatch (36px radius) */}
+            <section
+              className="ml-color-transition relative flex-1 min-h-[260px] lg:min-h-[340px] rounded-[36px] p-7 sm:p-8 flex flex-col justify-between overflow-hidden"
+              style={{
+                backgroundColor: currentCardBg,
+                border: currentCardBorder,
+                color: currentCardUseDark ? '#09090E' : '#F5F4FA',
+              }}
             >
-              <span
-                className="w-4 h-4 rounded-full shrink-0 border border-black/15"
-                style={{ backgroundColor: colorHex }}
-              />
-              <span className="font-mono font-semibold text-[14px] tabular-nums tracking-wide">
-                {colorHex.toUpperCase()}
-              </span>
-              <span className="text-[13px] text-[var(--ml-on-surface-variant)] tabular-nums">
-                {rgb.r}, {rgb.g}, {rgb.b}
-              </span>
-              <Pencil className="w-3.5 h-3.5 text-[var(--ml-on-surface-variant)]" aria-hidden="true" />
-            </button>
-          </MlCard>
-
-          {/* Controls column */}
-          <div className="lg:col-span-6 flex flex-col gap-5">
-            <MlCard>
-              <div className="flex items-baseline justify-between mb-1">
-                <h2 className="text-[16px] font-semibold text-[var(--ml-on-surface)]">
-                  {strings.brightness}
-                </h2>
-                <span className="text-[28px] leading-[34px] font-semibold text-[var(--ml-primary)] tabular-nums">
-                  {brightness}%
+              <div className="flex items-start justify-between gap-4">
+                <span className="text-[15px] font-semibold tracking-tight opacity-90">
+                  Colore attuale
                 </span>
+                <button
+                  type="button"
+                  onClick={openEdit}
+                  aria-label={strings.editColor}
+                  title={strings.editColor}
+                  className="w-11 h-11 rounded-full flex items-center justify-center transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 cursor-pointer"
+                  style={{
+                    backgroundColor: currentCardUseDark
+                      ? 'rgba(9, 9, 14, 0.12)'
+                      : 'rgba(255, 255, 255, 0.16)',
+                    color: currentCardUseDark ? '#09090E' : '#F5F4FA',
+                    outlineColor: currentCardUseDark ? '#09090E' : '#FFFFFF',
+                  }}
+                >
+                  <Pencil className="w-[18px] h-[18px]" aria-hidden="true" />
+                </button>
               </div>
-              <MlSlider
-                label={strings.brightness}
-                value={brightness}
-                min={0}
-                max={100}
-                onChange={(v) => onBrightnessChange(v, false)}
-                onCommit={(v) => onBrightnessChange(v, true)}
-              />
-            </MlCard>
 
-            <MlCard className="flex-1 flex flex-col justify-between gap-5">
-              <div>
-                <div className="flex items-center justify-between gap-3 mb-2">
-                  <h2 className="text-[16px] font-semibold text-[var(--ml-on-surface)]">
-                    {strings.saved}
-                  </h2>
-                  <button
-                    type="button"
-                    onClick={() => onSaveColor(colorHex)}
-                    className="inline-flex items-center gap-1.5 min-h-[36px] px-3 rounded-full text-[13px] font-semibold text-[var(--ml-primary)] hover:bg-[var(--ml-primary)]/10 transition-colors cursor-pointer"
-                  >
-                    <Plus className="w-4 h-4" aria-hidden="true" />
-                    {strings.saveColor}
-                  </button>
+              <div className="mt-10">
+                <div
+                  className="font-bold tabular-nums leading-none tracking-[-0.03em] uppercase break-all"
+                  style={{ fontSize: 'clamp(40px, 3.6vw, 66px)' }}
+                >
+                  {colorHex.toUpperCase()}
                 </div>
+                <div className="mt-3 text-[17px] font-medium tabular-nums opacity-85">
+                  RGB {rgb.r}, {rgb.g}, {rgb.b}
+                </div>
+              </div>
+            </section>
 
-                {savedNonNull.length === 0 ? (
-                  <p className="text-[14px] text-[var(--ml-on-surface-variant)] py-2">
-                    {strings.savedEmpty}
-                  </p>
-                ) : (
-                  <div className="flex flex-wrap items-center gap-1.5">
-                    {savedNonNull.map(({ hex, index }) => (
+            {/* Salvati Panel (28px radius, 4 per row, 22px swatches) */}
+            <section className="rounded-[28px] bg-[var(--panel)] border border-[var(--line)] p-6">
+              <div className="flex items-center justify-between gap-3 mb-4">
+                <h2 className="text-[17px] font-semibold text-[var(--ink)]">
+                  {strings.saved}
+                </h2>
+                <button
+                  type="button"
+                  onClick={() => onSaveColor(colorHex)}
+                  className="inline-flex items-center gap-1.5 min-h-[36px] px-2.5 -mr-2 rounded-full text-[14px] font-semibold text-[var(--a)] hover:bg-white/[0.06] transition-colors cursor-pointer whitespace-nowrap"
+                >
+                  <Plus className="w-4 h-4" aria-hidden="true" />
+                  {strings.saveColor}
+                </button>
+              </div>
+
+              {savedNonNull.length === 0 ? (
+                <p className="text-[14px] text-[var(--mute)] py-3">
+                  {strings.savedEmpty}
+                </p>
+              ) : (
+                <div className="grid grid-cols-4 gap-3.5">
+                  {savedNonNull.map(({ hex, index }) => {
+                    const isSelected = hex.toUpperCase() === colorHex.toUpperCase();
+                    const swRgb = hexToRgb(hex);
+                    const swLum = 0.299 * swRgb.r + 0.587 * swRgb.g + 0.114 * swRgb.b;
+                    return (
                       <div key={`${hex}-${index}`} className="relative group">
-                        <MlColorDot
-                          color={hex}
-                          label={`${strings.saved} ${index + 1}: ${hex}`}
-                          selected={hex.toUpperCase() === colorHex.toUpperCase()}
+                        <button
+                          type="button"
+                          aria-label={`${strings.saved} ${index + 1}: ${hex}`}
+                          aria-pressed={isSelected}
                           onClick={() => onColorChange(hex, true)}
+                          className="w-full h-[76px] sm:h-[84px] rounded-[22px] transition-transform duration-150 hover:scale-[1.03] active:scale-[0.97] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--a)] cursor-pointer"
+                          style={{
+                            backgroundColor: hex,
+                            boxShadow: isSelected
+                              ? '0 0 0 3px #FFFFFF, 0 8px 24px rgba(0,0,0,0.4)'
+                              : swLum < 24
+                                ? 'inset 0 0 0 1px rgba(255,255,255,0.2)'
+                                : `0 6px 20px -6px color-mix(in oklab, ${hex} 50%, transparent)`,
+                          }}
                         />
                         <button
                           type="button"
                           aria-label={strings.deleteColor}
                           onClick={() => setDeleteTarget(index)}
-                          className="absolute -top-0.5 -right-0.5 w-5 h-5 rounded-full bg-[var(--ml-surface-container-highest)] text-[var(--ml-on-surface-variant)] hover:bg-[var(--ml-error-container)] hover:text-[var(--ml-on-error-container)] flex items-center justify-center opacity-0 group-hover:opacity-100 focus:opacity-100 transition-opacity cursor-pointer"
+                          className="absolute -top-1.5 -right-1.5 w-6 h-6 rounded-full bg-[#181822] border border-white/20 text-[var(--ink)] hover:bg-[var(--ml-error-container)] hover:text-[var(--ml-on-error-container)] flex items-center justify-center opacity-0 group-hover:opacity-100 focus:opacity-100 transition-opacity cursor-pointer"
                         >
                           <Trash2 className="w-3 h-3" aria-hidden="true" />
                         </button>
                       </div>
-                    ))}
-                  </div>
-                )}
-              </div>
-
-              <MlDivider />
-
-              <div>
-                <h2 className="text-[16px] font-semibold text-[var(--ml-on-surface)] mb-2">
-                  {strings.base}
-                </h2>
-                <div className="flex flex-wrap items-center gap-1.5">
-                  {BASE_COLORS.map((hex, i) => (
-                    <MlColorDot
-                      key={hex}
-                      color={hex}
-                      label={`${strings.base} ${i + 1}: ${hex}`}
-                      selected={hex.toUpperCase() === colorHex.toUpperCase()}
-                      onClick={() => onColorChange(hex, true)}
-                    />
-                  ))}
+                    );
+                  })}
                 </div>
+              )}
+            </section>
+
+            {/* Base Panel (28px radius, 8 circular buttons 50px) */}
+            <section className="rounded-[28px] bg-[var(--panel)] border border-[var(--line)] p-6">
+              <h2 className="text-[17px] font-semibold text-[var(--ink)] mb-4">
+                {strings.base}
+              </h2>
+              <div className="grid grid-cols-8 gap-2 sm:gap-3 items-center justify-items-center">
+                {BASE_COLORS.map((hex, i) => {
+                  const isSelected = hex.toUpperCase() === colorHex.toUpperCase();
+                  return (
+                    <button
+                      key={hex}
+                      type="button"
+                      aria-label={`${strings.base} ${i + 1}: ${hex}`}
+                      aria-pressed={isSelected}
+                      onClick={() => onColorChange(hex, true)}
+                      className="w-full max-w-[50px] aspect-square rounded-full transition-transform duration-150 hover:scale-105 active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--a)] cursor-pointer"
+                      style={{
+                        backgroundColor: hex,
+                        boxShadow: isSelected
+                          ? '0 0 0 3px #FFFFFF, 0 4px 16px rgba(0,0,0,0.45)'
+                          : 'inset 0 0 0 1px rgba(255,255,255,0.16)',
+                      }}
+                    />
+                  );
+                })}
               </div>
-            </MlCard>
+            </section>
           </div>
         </div>
       ) : (
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
-          <MlCard className="lg:col-span-5 flex flex-col items-center justify-center gap-4 py-8">
+        /* Bianco Tab: styled with the exact same ambient dark room tokens */
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch max-w-6xl">
+          <MlCard className="lg:col-span-5 rounded-[36px] flex flex-col items-center justify-center gap-6 py-12">
             <div
-              className="w-44 h-44 rounded-full border-4 border-[var(--ml-surface)] shadow-xl transition-colors duration-200"
+              className="ml-color-transition w-48 h-48 rounded-full border border-white/15"
               style={{
                 backgroundColor: biancoPreviewHex,
-                boxShadow: lightOn ? `0 0 56px -8px ${biancoPreviewHex}` : undefined,
+                boxShadow: lightOn ? `0 0 72px -6px ${biancoPreviewHex}` : 'none',
               }}
               aria-hidden="true"
             />
             <div className="text-center">
-              <div className="text-[44px] leading-[50px] font-semibold tabular-nums text-[var(--ml-on-surface)]">
+              <div className="text-[48px] leading-[52px] font-bold tabular-nums tracking-tight text-[var(--ink)]">
                 {biancoMode === 2 ? `${whiteIntensity}%` : `${kelvin} K`}
               </div>
-              <p className="text-[14px] text-[var(--ml-on-surface-variant)] mt-1">
+              <p className="text-[14px] text-[var(--mute)] mt-2 max-w-xs">
                 {strings.rgbwHint}
               </p>
             </div>
           </MlCard>
 
-          <MlCard className="lg:col-span-7 space-y-5">
+          <MlCard className="lg:col-span-7 space-y-6">
             <MlSegmented
               options={['RGB', 'CT', 'W', 'RGBW']}
               selectedIndex={biancoMode}
@@ -293,11 +346,11 @@ export function ColoreScreen({
             />
 
             {(biancoMode === 1 || biancoMode === 3) && (
-              <div className="space-y-4">
+              <div className="space-y-5">
                 <div>
                   <div className="flex items-baseline justify-between mb-1">
-                    <span className="text-[15px] font-semibold">{strings.warm}</span>
-                    <span className="text-[14px] text-[var(--ml-on-surface-variant)] tabular-nums">
+                    <span className="text-[15px] font-semibold text-[var(--ink)]">{strings.warm}</span>
+                    <span className="text-[14px] text-[var(--mute)] tabular-nums">
                       {cctWarm}%
                     </span>
                   </div>
@@ -317,8 +370,8 @@ export function ColoreScreen({
                 </div>
                 <div>
                   <div className="flex items-baseline justify-between mb-1">
-                    <span className="text-[15px] font-semibold">{strings.cold}</span>
-                    <span className="text-[14px] text-[var(--ml-on-surface-variant)] tabular-nums">
+                    <span className="text-[15px] font-semibold text-[var(--ink)]">{strings.cold}</span>
+                    <span className="text-[14px] text-[var(--mute)] tabular-nums">
                       {cctCold}%
                     </span>
                   </div>
@@ -339,8 +392,8 @@ export function ColoreScreen({
             {(biancoMode === 2 || biancoMode === 3) && (
               <div>
                 <div className="flex items-baseline justify-between mb-1">
-                  <span className="text-[15px] font-semibold">{strings.whiteIntensity}</span>
-                  <span className="text-[14px] text-[var(--ml-on-surface-variant)] tabular-nums">
+                  <span className="text-[15px] font-semibold text-[var(--ink)]">{strings.whiteIntensity}</span>
+                  <span className="text-[14px] text-[var(--mute)] tabular-nums">
                     {whiteIntensity}%
                   </span>
                 </div>
@@ -361,8 +414,8 @@ export function ColoreScreen({
             {biancoMode === 0 && (
               <div>
                 <div className="flex items-baseline justify-between mb-1">
-                  <span className="text-[15px] font-semibold">{strings.brightness}</span>
-                  <span className="text-[14px] text-[var(--ml-on-surface-variant)] tabular-nums">
+                  <span className="text-[15px] font-semibold text-[var(--ink)]">{strings.brightness}</span>
+                  <span className="text-[14px] text-[var(--mute)] tabular-nums">
                     {brightness}%
                   </span>
                 </div>
@@ -435,31 +488,31 @@ export function ColoreScreen({
         maxWidth="max-w-sm"
       >
         <form onSubmit={applyEdit} className="space-y-5">
-          <h3 className="text-[20px] font-semibold text-[var(--ml-on-surface)]">
+          <h3 className="text-[20px] font-semibold text-[var(--ink)]">
             {strings.editColor}
           </h3>
 
           <div
-            className="w-full h-16 rounded-[20px] border border-black/10 transition-colors"
+            className="w-full h-16 rounded-[20px] border border-white/15 transition-colors"
             style={{ backgroundColor: normalizeHex(editHex) ?? colorHex }}
           />
 
           <label className="block space-y-1.5">
-            <span className="text-[13px] font-semibold text-[var(--ml-on-surface-variant)]">
+            <span className="text-[13px] font-semibold text-[var(--mute)]">
               {strings.hex}
             </span>
             <input
               type="text"
               value={`#${editHex}`}
               onChange={(e) => handleEditHexChange(e.target.value)}
-              className="w-full h-12 px-4 rounded-[16px] bg-[var(--ml-surface-container-high)] text-[var(--ml-on-surface)] font-mono font-semibold text-[16px] focus-visible:outline-2 focus-visible:outline-[var(--ml-primary)]"
+              className="w-full h-12 px-4 rounded-[16px] bg-white/[0.07] border border-[var(--line)] text-[var(--ink)] font-semibold tabular-nums text-[16px] focus-visible:outline-2 focus-visible:outline-[var(--a)]"
             />
           </label>
 
           <div className="grid grid-cols-3 gap-3">
             {(['r', 'g', 'b'] as const).map((ch) => (
               <label key={ch} className="block space-y-1.5">
-                <span className="text-[13px] font-semibold text-[var(--ml-on-surface-variant)]">
+                <span className="text-[13px] font-semibold text-[var(--mute)]">
                   {ch.toUpperCase()}
                 </span>
                 <input
@@ -468,7 +521,7 @@ export function ColoreScreen({
                   max={255}
                   value={ch === 'r' ? editR : ch === 'g' ? editG : editB}
                   onChange={(e) => handleEditRgbChange(ch, e.target.value)}
-                  className="w-full h-12 px-3 rounded-[16px] bg-[var(--ml-surface-container-high)] text-[var(--ml-on-surface)] font-mono tabular-nums font-semibold text-[16px] focus-visible:outline-2 focus-visible:outline-[var(--ml-primary)]"
+                  className="w-full h-12 px-3 rounded-[16px] bg-white/[0.07] border border-[var(--line)] text-[var(--ink)] tabular-nums font-semibold text-[16px] focus-visible:outline-2 focus-visible:outline-[var(--a)]"
                 />
               </label>
             ))}
@@ -491,7 +544,7 @@ export function ColoreScreen({
         maxWidth="max-w-xs"
       >
         <div className="space-y-4">
-          <h3 className="text-[20px] font-semibold text-[var(--ml-on-surface)]">
+          <h3 className="text-[20px] font-semibold text-[var(--ink)]">
             {strings.deleteColor}
           </h3>
           <div className="flex justify-end gap-2">

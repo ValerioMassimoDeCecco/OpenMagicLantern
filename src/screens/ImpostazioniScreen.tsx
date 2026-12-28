@@ -67,20 +67,22 @@ export function ImpostazioniScreen({
     settings.darkMode === 'SYSTEM' ? 0 : settings.darkMode === 'LIGHT' ? 1 : 2;
 
   return (
-    <div className="space-y-5 max-w-3xl mx-auto">
-      <div className="flex items-center gap-3">
-        <button
-          type="button"
-          onClick={headerBack}
-          aria-label={strings.back}
-          className="w-11 h-11 rounded-full flex items-center justify-center bg-[var(--ml-surface-container)] hover:bg-[var(--ml-surface-container-high)] text-[var(--ml-on-surface)] transition-colors cursor-pointer"
-        >
-          <ArrowLeft className="w-5 h-5" aria-hidden="true" />
-        </button>
-        <h1 className="text-[28px] leading-[34px] font-semibold text-[var(--ml-on-surface)]">
-          {titleMap[subpage]}
-        </h1>
-      </div>
+    <div className="space-y-5 max-w-3xl">
+      {subpage !== 'main' && (
+        <div className="flex items-center gap-3">
+          <button
+            type="button"
+            onClick={headerBack}
+            aria-label={strings.back}
+            className="w-11 h-11 rounded-full flex items-center justify-center bg-[var(--panel)] border border-[var(--line)] hover:bg-white/[0.08] text-[var(--ink)] transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-[var(--a)]"
+          >
+            <ArrowLeft className="w-5 h-5" aria-hidden="true" />
+          </button>
+          <h2 className="text-[24px] leading-[30px] font-semibold text-[var(--ink)]">
+            {titleMap[subpage]}
+          </h2>
+        </div>
+      )}
 
       {subpage === 'main' && (
         <div className="space-y-5">
@@ -177,10 +179,10 @@ export function ImpostazioniScreen({
                       onUpdateSettings({ pinSequenceIndex: nextIdx });
                       onPinSequenceSend(nextIdx);
                     }}
-                    className={`min-h-[48px] px-3 rounded-[16px] text-[14px] font-mono font-semibold transition-colors cursor-pointer ${
+                    className={`min-h-[48px] px-3 rounded-[16px] border text-[14px] font-semibold tabular-nums transition-colors cursor-pointer ${
                       active
-                        ? 'bg-[var(--ml-primary-container)] text-[var(--ml-on-primary-container)]'
-                        : 'bg-[var(--ml-surface-container-high)] text-[var(--ml-on-surface)] hover:bg-[var(--ml-surface-container-highest)]'
+                        ? 'bg-[var(--ml-primary-container)] border-[color-mix(in_oklab,var(--a)_42%,transparent)] text-[var(--ink)]'
+                        : 'bg-white/[0.04] border-[var(--line)] text-[var(--ink)] hover:bg-white/[0.08]'
                     }`}
                   >
                     {seq.label}
@@ -219,7 +221,7 @@ export function ImpostazioniScreen({
                   onUpdateSettings({ totalPixels: v });
                 }}
                 onBlur={() => onPixelsSend(settings.totalPixels)}
-                className="w-28 h-11 px-3 rounded-[16px] bg-[var(--ml-surface-container-high)] text-[var(--ml-on-surface)] font-mono font-semibold tabular-nums focus-visible:outline-2 focus-visible:outline-[var(--ml-primary)]"
+                className="w-28 h-11 px-3 rounded-[16px] bg-white/[0.06] border border-[var(--line)] text-[var(--ink)] font-semibold tabular-nums focus-visible:outline-2 focus-visible:outline-[var(--a)]"
               />
               <span className="text-[13px] text-[var(--ml-on-surface-variant)]">1 – 1024</span>
             </div>

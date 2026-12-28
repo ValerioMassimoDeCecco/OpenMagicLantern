@@ -88,17 +88,17 @@ export function EffettiScreen({
               type="button"
               onClick={() => onSelectEffect(category.id, effect)}
               aria-pressed={isSelected}
-              className={`w-full min-h-[60px] px-4 py-3 rounded-[20px] flex items-center gap-3.5 text-left transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-[var(--ml-primary)] cursor-pointer ${
+              className={`w-full min-h-[60px] px-4 py-3 rounded-[20px] border flex items-center gap-3.5 text-left transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-[var(--a)] cursor-pointer ${
                 isSelected
-                  ? 'bg-[var(--ml-primary-container)] text-[var(--ml-on-primary-container)]'
-                  : 'bg-[var(--ml-surface-container)] text-[var(--ml-on-surface)] hover:bg-[var(--ml-surface-container-high)]'
+                  ? 'bg-[var(--ml-primary-container)] border-[color-mix(in_oklab,var(--a)_45%,transparent)] text-[var(--ink)]'
+                  : 'bg-[var(--panel)] border-[var(--line)] text-[var(--ink)] hover:bg-white/[0.07]'
               }`}
             >
               <span
                 className={`w-8 h-8 rounded-full shrink-0 flex items-center justify-center text-[13px] font-semibold tabular-nums ${
                   isSelected
-                    ? 'bg-[var(--ml-on-primary-container)] text-[var(--ml-primary-container)]'
-                    : 'bg-[var(--ml-surface-container-highest)] text-[var(--ml-on-surface-variant)]'
+                    ? 'bg-[#F5F4FA] text-[#09090E]'
+                    : 'bg-white/[0.08] text-[var(--mute)]'
                 }`}
               >
                 {effect.id}

@@ -1,11 +1,11 @@
 import React from 'react';
 import {
-  Bluetooth,
   Clock,
   Mic,
   Music,
   Palette,
-  Settings,
+  Power,
+  SlidersHorizontal,
   Sparkles,
 } from 'lucide-react';
 import { getStrings } from './data/i18n';
@@ -60,7 +60,7 @@ import {
   saveTimerOff,
   saveTimerOn,
 } from './lib/storage';
-import { MlSwitch } from './components/Controls';
+import { MlSegmented } from './components/Controls';
 import { DispositiviSheet } from './components/DispositiviSheet';
 import { ColoreScreen } from './screens/ColoreScreen';
 import { EffettiScreen } from './screens/EffettiScreen';
@@ -92,6 +92,8 @@ export function App() {
 
   const [activeTab, setActiveTab] = React.useState<ShellTabId>('colore');
   const [showSettings, setShowSettings] = React.useState(false);
+  const [coloreSegment, setColoreSegment] = React.useState<0 | 1>(0);
+  const [isDragging, setIsDragging] = React.useState(false);
 
   const strings = getStrings(settings.language);
 
@@ -467,36 +469,74 @@ export function App() {
     ...(hasTimer ? [{ id: 'timer' as ShellTabId, label: strings.tabTimer, icon: Clock }] : []),
   ];
 
-  const deviceChipLabel =
+  const isConnected = connectedDevices.length > 0;
+  const ambientColor = lightOn ? colorHex : '#5E5D6B';
+
+  const activeTitle = showSettings
+    ? strings.settings
+    : navItems.find((i) => i.id === activeTab)?.label ?? strings.appName;
+
+  const connectedDeviceName =
     connectedDevices.length > 1
       ? strings.connectedCount(connectedDevices.length)
-      : activeDevice
-        ? `${activeDevice.name} · ${activeDevice.connected ? strings.connected : strings.disconnected}`
-        : strings.noDevice;
+      : activeDevice?.name ?? strings.devices;
 
   return (
-    <div className="min-h-full flex flex-col md:flex-row bg-[var(--ml-background)] text-[var(--ml-on-surface)]">
-      {/* Desktop Navigation Rail (Material 3) */}
-      <aside className="hidden md:flex flex-col items-center w-[88px] lg:w-[220px] shrink-0 py-6 px-3 lg:px-4 border-r border-[var(--ml-outline-variant)]/40 bg-[var(--ml-surface-container-low)] sticky top-0 h-screen">
+    <div
+      className="ml-shell"
+      data-power={lightOn ? 'on' : 'off'}
+      data-dragging={isDragging ? 'true' : 'false'}
+      data-connected={isConnected ? 'true' : 'false'}
+      style={
+        {
+          '--c-raw': colorHex,
+          '--c': ambientColor,
+          '--a': 'color-mix(in oklab, var(--c) 42%, white)',
+        } as React.CSSProperties
+      }
+    >
+      {/* Room ambient glow layers (fade to 0% over 400ms when powered off) */}
+      <div
+        aria-hidden="true"
+        className="ml-ambient-transition ml-ambient-top pointer-events-none fixed inset-0 z-0"
+        style={{ opacity: lightOn ? 1 : 0 }}
+      />
+      <div
+        aria-hidden="true"
+        className="ml-ambient-transition ml-ambient-stage pointer-events-none fixed inset-0 z-0"
+        style={{ opacity: lightOn ? 1 : 0 }}
+      />
+      <div
+        aria-hidden="true"
+        className="ml-ambient-transition ml-ambient-orb pointer-events-none fixed inset-0 z-0 hidden min-[700px]:block"
+        style={{ opacity: lightOn ? 1 : 0 }}
+      />
+      <div
+        aria-hidden="true"
+        className="ml-ambient-transition ml-ambient-power pointer-events-none fixed inset-0 z-0"
+        style={{ opacity: lightOn ? 1 : 0 }}
+      />
+
+      {/* Desktop Left Sidebar (112px) */}
+      <aside className="ml-sidebar relative z-20 flex flex-col items-center py-6 px-3 sticky top-0 h-screen">
+        {/* Glowing lightbulb orb logo */}
         <button
           type="button"
           onClick={() => {
             setShowSettings(false);
             setActiveTab('colore');
           }}
-          className="w-full flex items-center justify-center lg:justify-start gap-3 px-2 lg:px-3 mb-8 cursor-pointer focus-visible:outline-2 focus-visible:outline-[var(--ml-primary)] rounded-full"
+          aria-label={strings.appName}
+          className="mb-9 w-12 h-12 rounded-full flex items-center justify-center cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--a)]"
         >
           <span
-            className="w-8 h-8 rounded-full shrink-0 shadow-sm border border-black/10 transition-colors duration-300"
-            style={{ backgroundColor: lightOn ? colorHex : '#3F4945' }}
             aria-hidden="true"
+            className="ml-ambient-transition ml-orb-logo block w-11 h-11 rounded-full"
           />
-          <span className="hidden lg:inline text-[18px] font-semibold tracking-tight whitespace-nowrap">
-            {strings.appName}
-          </span>
         </button>
 
-        <nav className="flex-1 w-full space-y-1.5" aria-label={strings.appName}>
+        {/* Nav items: icon above text */}
+        <nav className="flex-1 w-full flex flex-col items-center gap-2" aria-label={strings.appName}>
           {navItems.map((item) => {
             const Icon = item.icon;
             const selected = !showSettings && activeTab === item.id;
@@ -509,75 +549,166 @@ export function App() {
                   setShowSettings(false);
                   setActiveTab(item.id);
                 }}
-                className={`w-full min-h-[48px] px-3 py-2.5 rounded-full flex items-center justify-center lg:justify-start gap-3.5 text-[14px] font-semibold transition-colors duration-150 cursor-pointer focus-visible:outline-2 focus-visible:outline-[var(--ml-primary)] ${
+                className={`ml-color-transition w-[84px] min-h-[70px] px-1.5 py-2.5 rounded-[20px] flex flex-col items-center justify-center gap-1.5 text-[12px] font-medium cursor-pointer focus-visible:outline-2 focus-visible:outline-[var(--a)] ${
                   selected
-                    ? 'bg-[var(--ml-primary-container)] text-[var(--ml-on-primary-container)]'
-                    : 'text-[var(--ml-on-surface-variant)] hover:bg-[var(--ml-surface-container-high)] hover:text-[var(--ml-on-surface)]'
+                    ? 'text-[var(--ink)] border'
+                    : 'text-[var(--mute)] border border-transparent hover:text-[var(--ink)] hover:bg-white/[0.04]'
                 }`}
+                style={
+                  selected
+                    ? {
+                        backgroundColor: 'color-mix(in oklab, var(--c) 22%, transparent)',
+                        borderColor: 'color-mix(in oklab, var(--a) 42%, transparent)',
+                      }
+                    : undefined
+                }
               >
-                <Icon className="w-5 h-5 shrink-0" aria-hidden="true" />
-                <span className="hidden lg:inline whitespace-nowrap">{item.label}</span>
+                <Icon className="w-[21px] h-[21px] shrink-0" aria-hidden="true" />
+                <span className="leading-none whitespace-nowrap">{item.label}</span>
               </button>
             );
           })}
         </nav>
 
+        {/* Settings pinned at bottom */}
         <button
           type="button"
           onClick={() => setShowSettings((s) => !s)}
           aria-current={showSettings ? 'page' : undefined}
-          className={`w-full min-h-[48px] px-3 py-2.5 rounded-full flex items-center justify-center lg:justify-start gap-3.5 text-[14px] font-semibold transition-colors duration-150 cursor-pointer focus-visible:outline-2 focus-visible:outline-[var(--ml-primary)] ${
+          className={`ml-color-transition mt-4 w-[84px] min-h-[66px] px-1.5 py-2 rounded-[20px] flex flex-col items-center justify-center gap-1.5 text-[11px] font-medium cursor-pointer focus-visible:outline-2 focus-visible:outline-[var(--a)] ${
             showSettings
-              ? 'bg-[var(--ml-primary-container)] text-[var(--ml-on-primary-container)]'
-              : 'text-[var(--ml-on-surface-variant)] hover:bg-[var(--ml-surface-container-high)] hover:text-[var(--ml-on-surface)]'
+              ? 'text-[var(--ink)] border'
+              : 'text-[var(--mute)] border border-transparent hover:text-[var(--ink)] hover:bg-white/[0.04]'
           }`}
+          style={
+            showSettings
+              ? {
+                  backgroundColor: 'color-mix(in oklab, var(--c) 22%, transparent)',
+                  borderColor: 'color-mix(in oklab, var(--a) 42%, transparent)',
+                }
+              : undefined
+          }
         >
-          <Settings className="w-5 h-5 shrink-0" aria-hidden="true" />
-          <span className="hidden lg:inline whitespace-nowrap">{strings.settings}</span>
+          <SlidersHorizontal className="w-[20px] h-[20px] shrink-0" aria-hidden="true" />
+          <span className="leading-none whitespace-nowrap">{strings.settings}</span>
         </button>
       </aside>
 
-      {/* Main Content Area */}
-      <div className="flex-1 min-w-0 flex flex-col">
-        {/* Top bar matching MainActivity.kt: Device chip, Light switch, Settings icon */}
-        <header className="sticky top-0 z-30 h-[56px] md:h-[64px] px-4 md:px-6 lg:px-10 flex items-center justify-between gap-4 bg-[var(--ml-background)]/90 backdrop-blur-md border-b border-[var(--ml-outline-variant)]/30">
-          <button
-            type="button"
-            onClick={() => setDevicesOpen(true)}
-            className="inline-flex items-center gap-2 min-h-[40px] px-3.5 rounded-full bg-[var(--ml-surface-container)] hover:bg-[var(--ml-surface-container-high)] text-[14px] font-semibold text-[var(--ml-on-surface)] transition-colors max-w-[65%] sm:max-w-sm cursor-pointer focus-visible:outline-2 focus-visible:outline-[var(--ml-primary)]"
-          >
-            <Bluetooth className="w-4 h-4 shrink-0 text-[var(--ml-primary)]" aria-hidden="true" />
-            <span className="truncate whitespace-nowrap">{deviceChipLabel}</span>
-          </button>
+      {/* Right Workspace */}
+      <div className="relative z-10 flex-1 min-w-0 flex flex-col">
+        {/* 3px LED light strip along the top edge */}
+        <div
+          aria-hidden="true"
+          className="ml-ambient-transition ml-led-strip fixed top-0 left-0 min-[700px]:left-[112px] right-0 h-[3px] z-30 pointer-events-none"
+          style={{ opacity: lightOn ? 1 : 0 }}
+        />
 
-          <div className="flex items-center gap-3 shrink-0">
-            <MlSwitch
-              checked={lightOn}
-              onChange={handleLightToggle}
-              label={strings.toggleLights}
-            />
+        {/* Header (124px on desktop, 2 rows under 700px) */}
+        <header className="ml-header relative z-20 shrink-0">
+          {/* Left cluster: Page title + Colore/Bianco selector on Colore tab */}
+          <div className="flex items-center gap-6 sm:gap-8 min-w-0 max-[699px]:order-1">
+            <h1
+              className="font-bold tracking-[-0.03em] leading-none text-[var(--ink)] whitespace-nowrap"
+              style={{ fontSize: 'clamp(28px, 2.5vw, 40px)' }}
+            >
+              {activeTitle}
+            </h1>
+
+            {!showSettings && activeTab === 'colore' && (
+              <div className="hidden min-[700px]:block w-[240px] shrink-0">
+                <MlSegmented
+                  options={[strings.color, strings.white]}
+                  selectedIndex={coloreSegment}
+                  onSelect={(idx) => setColoreSegment(idx as 0 | 1)}
+                />
+              </div>
+            )}
+          </div>
+
+          {/* Right cluster: Device connection status + Connect button (if disconnected) + Round power button */}
+          <div className="flex items-center gap-4 sm:gap-5 shrink-0 max-[699px]:order-2 max-[699px]:ml-auto">
+            {isConnected ? (
+              <button
+                type="button"
+                onClick={() => setDevicesOpen(true)}
+                className="flex items-center gap-3 px-3 py-2 rounded-full hover:bg-white/[0.05] transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-[var(--a)] text-right"
+              >
+                <span
+                  aria-hidden="true"
+                  className="w-2.5 h-2.5 rounded-full bg-[#34D399] shadow-[0_0_12px_rgba(52,211,153,0.75)] shrink-0"
+                />
+                <span className="hidden sm:flex flex-col leading-tight">
+                  <span className="text-[14px] font-semibold text-[var(--ink)] whitespace-nowrap">
+                    {connectedDeviceName}
+                  </span>
+                  <span className="text-[12px] text-[var(--mute)] whitespace-nowrap mt-0.5">
+                    {strings.connectedViaBle}
+                  </span>
+                </span>
+              </button>
+            ) : (
+              <div className="flex items-center gap-3">
+                <div className="hidden sm:flex items-center gap-2 text-[14px] text-[var(--mute)]">
+                  <span
+                    aria-hidden="true"
+                    className="w-2.5 h-2.5 rounded-full bg-[#FBBF24] shrink-0"
+                  />
+                  <span className="whitespace-nowrap">{strings.notConnected}</span>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setDevicesOpen(true)}
+                  className="inline-flex items-center gap-2 min-h-[40px] px-4 rounded-full bg-white/[0.08] border border-[var(--line)] hover:bg-white/[0.14] text-[13px] font-semibold text-[var(--ink)] whitespace-nowrap transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-[var(--a)]"
+                >
+                  <span
+                    aria-hidden="true"
+                    className="sm:hidden w-2 h-2 rounded-full bg-[#FBBF24] shrink-0"
+                  />
+                  {strings.connect}
+                </button>
+              </div>
+            )}
+
+            {/* Round Power Button (replaces switch) */}
             <button
               type="button"
-              onClick={() => setShowSettings((s) => !s)}
-              aria-label={strings.settings}
-              className={`md:hidden w-11 h-11 rounded-full flex items-center justify-center transition-colors cursor-pointer ${
-                showSettings
-                  ? 'bg-[var(--ml-primary-container)] text-[var(--ml-on-primary-container)]'
-                  : 'text-[var(--ml-on-surface-variant)] hover:bg-[var(--ml-surface-container-high)]'
+              role="switch"
+              aria-checked={lightOn}
+              aria-label={strings.toggleLights}
+              onClick={() => handleLightToggle(!lightOn)}
+              className={`ml-ambient-transition w-12 h-12 min-[700px]:w-[60px] min-[700px]:h-[60px] rounded-full flex items-center justify-center shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--a)] active:scale-95 ${
+                lightOn
+                  ? 'bg-[#F5F4FA] text-[#09090E] border border-transparent'
+                  : 'bg-white/[0.05] text-[var(--mute)] border border-white/[0.18]'
               }`}
+              style={{
+                boxShadow: lightOn
+                  ? '0 0 42px color-mix(in oklab, var(--c) 55%, transparent), 0 8px 24px rgba(0,0,0,0.45)'
+                  : 'none',
+              }}
             >
-              <Settings className="w-5 h-5" aria-hidden="true" />
+              <Power className="w-5 h-5 min-[700px]:w-6 min-[700px]:h-6" strokeWidth={2.2} aria-hidden="true" />
             </button>
           </div>
+
+          {/* Mobile row 2: Colore / Bianco segmented pill under 700px */}
+          {!showSettings && activeTab === 'colore' && (
+            <div className="w-full min-[700px]:hidden order-3">
+              <MlSegmented
+                options={[strings.color, strings.white]}
+                selectedIndex={coloreSegment}
+                onSelect={(idx) => setColoreSegment(idx as 0 | 1)}
+              />
+            </div>
+          )}
         </header>
 
-        <main className="flex-1 w-full max-w-6xl mx-auto px-4 md:px-6 lg:px-10 pt-5 pb-24 md:pb-10">
-          {!showSettings && (
-            <h1 className="text-[28px] leading-[34px] font-semibold text-[var(--ml-on-surface)] mb-5">
-              {navItems.find((i) => i.id === activeTab)?.label ?? strings.appName}
-            </h1>
-          )}
-
+        {/* Main Content (dimmed to 40% when disconnected, except Impostazioni) */}
+        <main
+          className={`flex-1 w-full px-4 sm:px-7 min-[1400px]:px-9 pb-24 min-[700px]:pb-8 transition-opacity duration-300 ${
+            !isConnected && !showSettings ? 'opacity-40' : 'opacity-100'
+          }`}
+        >
           {showSettings ? (
             <ImpostazioniScreen
               strings={strings}
@@ -595,6 +726,9 @@ export function App() {
               brightness={brightness}
               lightOn={lightOn}
               savedColors={savedColors}
+              segment={coloreSegment}
+              onSegmentChange={setColoreSegment}
+              onDragStateChange={setIsDragging}
               onColorChange={handleColorChange}
               onBrightnessChange={handleBrightnessChange}
               onSaveColor={handleSaveColor}
@@ -638,10 +772,10 @@ export function App() {
         </main>
       </div>
 
-      {/* Mobile Bottom Navigation Bar (Material 3, compact height <= 15% viewport with top bar) */}
+      {/* Mobile Bottom Navigation Bar (< 700px) */}
       <nav
         aria-label={strings.appName}
-        className="md:hidden fixed bottom-0 inset-x-0 z-40 h-[64px] bg-[var(--ml-surface-container-low)]/95 backdrop-blur-md border-t border-[var(--ml-outline-variant)]/40 flex items-center justify-around px-1"
+        className="ml-bottom-nav fixed bottom-0 inset-x-0 z-40 h-[68px] bg-[#0B0B11]/95 backdrop-blur-lg border-t border-[var(--line)] items-center justify-around px-1"
       >
         {navItems.map((item) => {
           const Icon = item.icon;
@@ -655,22 +789,26 @@ export function App() {
                 setShowSettings(false);
                 setActiveTab(item.id);
               }}
-              className="flex-1 min-h-[48px] flex flex-col items-center justify-center gap-0.5 cursor-pointer focus-visible:outline-2 focus-visible:outline-[var(--ml-primary)] rounded-2xl"
+              className="flex-1 min-h-[50px] flex flex-col items-center justify-center gap-1 cursor-pointer focus-visible:outline-2 focus-visible:outline-[var(--a)] rounded-2xl"
             >
               <span
-                className={`w-12 h-7 rounded-full flex items-center justify-center transition-colors ${
-                  selected
-                    ? 'bg-[var(--ml-primary-container)] text-[var(--ml-on-primary-container)]'
-                    : 'text-[var(--ml-on-surface-variant)]'
+                className={`w-11 h-7 rounded-full flex items-center justify-center transition-colors ${
+                  selected ? 'text-[var(--ink)] border' : 'text-[var(--mute)] border border-transparent'
                 }`}
+                style={
+                  selected
+                    ? {
+                        backgroundColor: 'color-mix(in oklab, var(--c) 24%, transparent)',
+                        borderColor: 'color-mix(in oklab, var(--a) 45%, transparent)',
+                      }
+                    : undefined
+                }
               >
                 <Icon className="w-[18px] h-[18px]" aria-hidden="true" />
               </span>
               <span
-                className={`text-[11px] leading-tight truncate max-w-full ${
-                  selected
-                    ? 'font-semibold text-[var(--ml-on-surface)]'
-                    : 'font-normal text-[var(--ml-on-surface-variant)]'
+                className={`text-[10px] leading-none truncate max-w-full ${
+                  selected ? 'font-semibold text-[var(--ink)]' : 'font-medium text-[var(--mute)]'
                 }`}
               >
                 {item.label}
@@ -678,6 +816,35 @@ export function App() {
             </button>
           );
         })}
+        <button
+          type="button"
+          aria-current={showSettings ? 'page' : undefined}
+          onClick={() => setShowSettings((s) => !s)}
+          className="flex-1 min-h-[50px] flex flex-col items-center justify-center gap-1 cursor-pointer focus-visible:outline-2 focus-visible:outline-[var(--a)] rounded-2xl"
+        >
+          <span
+            className={`w-11 h-7 rounded-full flex items-center justify-center transition-colors ${
+              showSettings ? 'text-[var(--ink)] border' : 'text-[var(--mute)] border border-transparent'
+            }`}
+            style={
+              showSettings
+                ? {
+                    backgroundColor: 'color-mix(in oklab, var(--c) 24%, transparent)',
+                    borderColor: 'color-mix(in oklab, var(--a) 45%, transparent)',
+                  }
+                : undefined
+            }
+          >
+            <SlidersHorizontal className="w-[18px] h-[18px]" aria-hidden="true" />
+          </span>
+          <span
+            className={`text-[10px] leading-none truncate max-w-full ${
+              showSettings ? 'font-semibold text-[var(--ink)]' : 'font-medium text-[var(--mute)]'
+            }`}
+          >
+            {strings.settings}
+          </span>
+        </button>
       </nav>
 
       {/* Devices bottom sheet */}
