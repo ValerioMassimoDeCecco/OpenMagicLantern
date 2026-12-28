@@ -377,5 +377,13 @@ Please click OK and go to settings."</string>
     <string name="r_saved_empty">Save a color to reuse it</string>
     <string name="r_degree_value">%1$d°</string>
     <string name="r_rgbw_hint">Controls the RGB, white and temperature channels.</string>
+    <string name="shell_tab_colore">Color</string>
+    <string name="shell_tab_effetti">Effects</string>
+    <string name="shell_tab_musica">Music</string>
+    <string name="shell_tab_microfono">Microphone</string>
+    <string name="shell_tab_timer">Timer</string>
+    <string name="shell_settings">Settings</string>
+    <string name="screen_imp_settings">Settings</string>
+    <string name="r_disconnected">Disconnected</string>
 </resources>
 

@@ -370,4 +370,12 @@
     <string name="r_saved_empty">Salva un colore per riutilizzarlo</string>
     <string name="r_degree_value">%1$d°</string>
     <string name="r_rgbw_hint">Controlla i canali RGB, bianco e temperatura.</string>
+    <string name="shell_tab_colore">Colore</string>
+    <string name="shell_tab_effetti">Effetti</string>
+    <string name="shell_tab_musica">Musica</string>
+    <string name="shell_tab_microfono">Microfono</string>
+    <string name="shell_tab_timer">Timer</string>
+    <string name="shell_settings">Impostazioni</string>
+    <string name="screen_imp_settings">Impostazioni</string>
+    <string name="r_disconnected">Disconnesso</string>
 </resources>
