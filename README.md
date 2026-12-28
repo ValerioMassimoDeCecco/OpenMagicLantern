@@ -15,8 +15,8 @@ Web rewrite of **OpenMagicLantern** — a Bluetooth LED strip controller for ELK
 ## Development
 
 ```bash
-npm install
-npm run dev
+bun install
+bun run dev
 ```
 
 The dev server runs on port `3000`.
@@ -24,8 +24,8 @@ The dev server runs on port `3000`.
 ## Build & Type Check
 
 ```bash
-npm run lint
-npm run build
+bun run lint
+bun run build
 ```
 
 ## Release di produzione con firma persistente
