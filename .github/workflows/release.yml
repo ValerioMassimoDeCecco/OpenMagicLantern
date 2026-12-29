@@ -26,10 +26,11 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  release:
-    name: Build, Sign & Publish
+  build-web:
+    name: Build Web Bundle
     runs-on: ubuntu-latest
-    environment: production
+    outputs:
+      tag: ${{ steps.meta.outputs.tag }}
 
     steps:
       - name: Checkout repository
@@ -74,7 +75,7 @@ jobs:
       - name: Build production bundle
         run: bun run build
 
-      - name: Package artifacts & SHA-256 checksums
+      - name: Package web archives
         env:
           RELEASE_TAG: ${{ steps.meta.outputs.tag }}
         run: |
@@ -84,8 +85,80 @@ jobs:
           ZIP_NAME="open-magic-lantern-${RELEASE_TAG}.zip"
           tar -czf "release/${TAR_NAME}" -C dist .
           (cd dist && zip -qr "../release/${ZIP_NAME}" .)
-          (cd release && sha256sum "${TAR_NAME}" "${ZIP_NAME}" > SHA256SUMS.txt)
-          cat release/SHA256SUMS.txt
+
+      - name: Upload web artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: web-bundle
+          path: |
+            release/open-magic-lantern-*.tar.gz
+            release/open-magic-lantern-*.zip
+
+  build-windows:
+    name: Build Windows EXE
+    runs-on: windows-latest
+    needs: build-web
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Bun
+        uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: latest
+
+      - name: Install dependencies
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [ -f bun.lock ] || [ -f bun.lockb ]; then
+            bun install --frozen-lockfile
+          else
+            bun install
+          fi
+
+      - name: Build web assets for Electron
+        run: bun run build
+
+      - name: Package Windows EXE (NSIS + Portable)
+        env:
+          CSC_LINK: ${{ secrets.WIN_CSC_LINK }}
+          CSC_KEY_PASSWORD: ${{ secrets.WIN_CSC_KEY_PASSWORD }}
+          CSC_IDENTITY_AUTO_DISCOVERY: 'false'
+        run: bunx electron-builder --win --config electron-builder.yml --publish never
+
+      - name: Upload Windows artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: windows-exe
+          path: release-win/*.exe
+
+  release:
+    name: Sign & Publish Release
+    runs-on: ubuntu-latest
+    needs: [build-web, build-windows]
+    environment: production
+
+    steps:
+      - name: Download web artifacts
+        uses: actions/download-artifact@v4
+        with:
+          name: web-bundle
+          path: release
+
+      - name: Download Windows EXE artifacts
+        uses: actions/download-artifact@v4
+        with:
+          name: windows-exe
+          path: release
+
+      - name: Generate SHA-256 checksums
+        run: |
+          set -euo pipefail
+          cd release
+          sha256sum open-magic-lantern-*.tar.gz open-magic-lantern-*.zip *.exe > SHA256SUMS.txt
+          cat SHA256SUMS.txt
 
       - name: Sign checksums with persistent GPG key
         env:
@@ -126,17 +199,19 @@ jobs:
           subject-path: |
             release/open-magic-lantern-*.tar.gz
             release/open-magic-lantern-*.zip
+            release/*.exe
             release/SHA256SUMS.txt
 
       - name: Publish GitHub Release
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: ${{ steps.meta.outputs.tag }}
-          name: Magic Lantern ${{ steps.meta.outputs.tag }}
+          tag_name: ${{ needs.build-web.outputs.tag }}
+          name: Magic Lantern ${{ needs.build-web.outputs.tag }}
           generate_release_notes: true
           prerelease: ${{ inputs.prerelease || false }}
           files: |
             release/open-magic-lantern-*.tar.gz
             release/open-magic-lantern-*.zip
+            release/*.exe
             release/SHA256SUMS.txt
             release/SHA256SUMS.txt.asc

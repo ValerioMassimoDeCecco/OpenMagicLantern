@@ -22,6 +22,10 @@ local.properties
 node_modules/
 dist/
 release/
+release-win/
+*.exe
+*.pfx
+*.p12
 
 # Sensibili
 local.properties

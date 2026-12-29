@@ -28,9 +28,16 @@ bun run lint
 bun run build
 ```
 
+## Windows EXE (Electron)
+
+```bash
+bun run desktop:start   # avvia l'app desktop in locale
+bun run build:win       # genera Setup.exe e portable.exe in release-win/
+```
+
 ## Release di produzione con firma persistente
 
-Il workflow `.github/workflows/release.yml` compila il bundle web, genera archivi `.tar.gz`/`.zip` e `SHA256SUMS.txt`, firma i checksum con una chiave GPG persistente e pubblica la GitHub Release con attestazione SLSA/Sigstore (`actions/attest-build-provenance`).
+Il workflow `.github/workflows/release.yml` compila sia il bundle web sia i binari Windows `.exe` (installer NSIS + portable con Electron e supporto Web Bluetooth), genera `SHA256SUMS.txt`, firma i checksum con una chiave GPG persistente e pubblica la GitHub Release con attestazione SLSA/Sigstore (`actions/attest-build-provenance`).
 
 ### Configurazione (una sola volta su GitHub)
 
@@ -38,6 +45,8 @@ In **Settings → Secrets and variables → Actions** (oppure nell'environment `
 
 - `RELEASE_GPG_PRIVATE_KEY`: chiave privata GPG esportata in formato ASCII armor (`gpg --armor --export-secret-keys <KEY_ID>`)
 - `RELEASE_GPG_PASSPHRASE`: passphrase della chiave (se protetta)
+- `WIN_CSC_LINK` *(opzionale)*: certificato Windows `.pfx` codificato in base64 per la firma Authenticode degli `.exe`
+- `WIN_CSC_KEY_PASSWORD` *(opzionale)*: password del certificato `.pfx`
 
 ### Avvio della release
 

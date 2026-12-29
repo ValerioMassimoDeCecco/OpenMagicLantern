@@ -147,7 +147,7 @@ export function MusicaScreen({ strings, onMusicAmplitude }: MusicaScreenProps) {
     ensureAudioGraph();
     const track = allTracks[safeIdx];
     if (!track) return;
-    if (audio.src !== new URL(track.url, window.location.origin).href) {
+    if (audio.src !== new URL(track.url, window.location.href).href) {
       audio.src = track.url;
     }
     audio

@@ -1,0 +1,35 @@
+appId: com.openmagiclantern.app
+productName: Magic Lantern
+copyright: Copyright © OpenMagicLantern
+
+directories:
+  output: release-win
+
+files:
+  - dist/**/*
+  - electron/**/*
+  - package.json
+
+asar: true
+
+win:
+  target:
+    - target: nsis
+      arch:
+        - x64
+    - target: portable
+      arch:
+        - x64
+  verifyUpdateCodeSignature: false
+
+nsis:
+  artifactName: Magic-Lantern-${version}-Setup.exe
+  oneClick: false
+  perMachine: false
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+  shortcutName: Magic Lantern
+
+portable:
+  artifactName: Magic-Lantern-${version}-portable.exe
