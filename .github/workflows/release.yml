@@ -97,7 +97,6 @@ jobs:
   build-windows:
     name: Build Windows EXE
     runs-on: windows-latest
-    needs: build-web
 
     steps:
       - name: Checkout repository
@@ -118,20 +117,25 @@ jobs:
             bun install
           fi
 
-      - name: Build web assets for Electron
-        run: bun run build
-
       - name: Package Windows EXE (NSIS + Portable)
+        shell: bash
         env:
-          CSC_LINK: ${{ secrets.WIN_CSC_LINK }}
-          CSC_KEY_PASSWORD: ${{ secrets.WIN_CSC_KEY_PASSWORD }}
+          WIN_CSC_LINK: ${{ secrets.WIN_CSC_LINK }}
+          WIN_CSC_KEY_PASSWORD: ${{ secrets.WIN_CSC_KEY_PASSWORD }}
           CSC_IDENTITY_AUTO_DISCOVERY: 'false'
-        run: bunx electron-builder --win --config electron-builder.yml --publish never
+        run: |
+          set -euo pipefail
+          if [ -n "${WIN_CSC_LINK:-}" ]; then
+            export CSC_LINK="$WIN_CSC_LINK"
+            export CSC_KEY_PASSWORD="${WIN_CSC_KEY_PASSWORD:-}"
+          fi
+          bun run build:win
 
       - name: Upload Windows artifacts
         uses: actions/upload-artifact@v4
         with:
           name: windows-exe
+          if-no-files-found: error
           path: release-win/*.exe
 
   release:
